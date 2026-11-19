@@ -1,0 +1,97 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Primary and only confirmed audience: **owners of small and medium businesses in Lithuania**, buying a first website, a replacement for an ageing one, or an online store. They are evaluating whether one supplier can be trusted with their business's web presence, and delivered work persuades them more than process talk.
+
+Explicitly **not** target audiences, confirmed 2026-11-19, so future work does not drift back toward them:
+
+- potential employers or recruiters (see the retired goal under Product Purpose)
+- agencies looking to subcontract
+- clients outside Lithuania, as a primary audience
+
+## Product Purpose
+
+teladevs.com replaces an existing WordPress site. Its jobs, in order:
+
+1. Showcase client work as polished case studies.
+2. Attract client work through a clear contact and services path.
+
+Success is enquiries from Lithuanian business owners who arrived, believed the work, and made contact.
+
+**Retired goal:** CLAUDE.md lists "be discoverable and credible to potential employers" as job #3. The owner confirmed on 2026-11-19 that this is no longer an audience. It sits awkwardly with studio voice and should not be reinstated from the older document without a new decision.
+
+## Positioning
+
+**A direct line to the person who builds it.** The one who designs the site and writes its code is the one the client talks to — no account manager, no handoff, no relay.
+
+This is truthful precisely because teladevs is one developer trading under a studio name. A multi-person agency cannot copy the claim without lying, which is what makes it defensible.
+
+## Operating Context
+
+- **One person, end to end.** Design, build, launch, and aftercare are delivered by the same individual.
+- **Services offered**, as stated in shipped copy: websites (*Tinklapiai*), online stores (*El. parduotuvės*), and SEO.
+- **Bilingual.** Lithuanian is the default and the market language; English is secondary and serves readers rather than a second market.
+- **Contact channels** are phone, email, and a physical address in Vilnius.
+- **Showing work means linking out.** Most projects are live client sites, so the work grid sends visitors to the real thing rather than keeping them on-site.
+- **Market:** the work to date is with local Lithuanian businesses. The hero's former *"projektai visoje ES"* / *"projects across the EU"* claim was removed on 2026-11-19 to match that truth.
+
+## Capabilities and Constraints
+
+Built and working:
+
+- Routes `/` (hero), `/projects`, and `/projects/[slug]`. `/about` and `/contact` are linked from the nav but **not yet built** and currently 404.
+- Only `kristupo-festivalis` is a featured case study; the other five projects link straight to their live sites. The template supports promoting more later.
+- Every user-facing string goes through next-intl message files; `lt.json` and `en.json` stay in sync, with no hardcoded copy.
+- Locale routing: `lt` unprefixed at the root, `en` under `/en`, the choice persisted in a `NEXT_LOCALE` cookie, and hreflang alternates with `lt` as `x-default`.
+- Light and dark themes, honouring system preference with a persisted toggle.
+- **Deployment:** self-hosted on a **Hostinger VPS** running Node — not Vercel. Both `teladevs.com` and `teladevs.lt` are owned and parked at Hostinger. Self-hosting means `next/image` optimisation needs `sharp` installed, and a `standalone` build output is likely wanted.
+
+Explicitly undecided — **do not invent values for these**:
+
+- `year`, `type`, and `tech` are unset for all six projects in `data/projects.ts`. **Deliberately deferred to the end of the project** (confirmed 2026-11-19) — not an oversight to be helpfully filled in.
+- The hero stat line (`{projects}+ delivered`, `{years} experience`) has no real numbers and is deliberately not rendered.
+- All case-study narrative copy is lorem ipsum, **also deliberately deferred to the end of the project**.
+- **Canonical domain:** `teladevs.com` and `teladevs.lt` are both owned; which one is canonical is undecided. `lib/metadata.ts` currently assumes `.com`, and the choice drives `metadataBase`, hreflang, and the redirect direction.
+
+## Brand Commitments
+
+- **Name:** teladevs, displayed as the lowercase wordmark `teladevs`.
+- **Voice:** first-person plural — *"mes"* / *"we"* — used as a presentation choice for a one-person studio. Company voice is permitted; **implying a team, headcount, or colleagues is not.**
+- **Tagline** (CLAUDE.md): *"padėsime Jūsų verslui vystytis skaitmeninėje erdveje"*.
+- **Contact facts:** +370 620 31 139 · info@teladevs.com · Karmelitų g. 3, LT-01306 Vilnius.
+- **vlphotography.lt** is the owner's own photography portfolio, in a separate codebase. It appears in the work grid tagged as a personal project and must never be presented as client work.
+
+## Evidence on Hand
+
+Real assets available:
+
+- Six live sites with captured landing-page screenshots at `public/projects/*.jpg` (2304×1440): kristupofestivalis.lt, pokeliones.lt, naudotikonteineriai.lt, monnaleona.lt, ntsvara.lt, vlphotography.lt.
+- Five are client builds; vlphotography.lt is the owner's own project.
+- `public/Kristupas.png` is an earlier, now unreferenced screenshot still in the repo.
+
+Absences that future work **must not fabricate**: no testimonials, client quotes, metrics, outcome numbers, traffic or revenue figures, awards, press mentions, delivery dates, named client contacts, or case-study interior screenshots.
+
+## Product Principles
+
+1. **Proof before persuasion.** The work shown does the arguing. A claim that no evidence on hand supports does not ship.
+2. **One person, said plainly.** Company voice is allowed; implying a team is not. Honesty about size is a feature here, not a liability.
+3. **Lithuanian first.** LT is the default language and the market; EN serves readers who need it and never outranks LT.
+4. **Nothing invented.** Placeholders stay visible until real facts replace them — a visible TODO beats a plausible fiction.
+5. **Access is the product.** The differentiator is reaching the builder directly, so anything that adds distance, gatekeeping, or anonymity works against what is being sold.
+
+## Accessibility & Inclusion
+
+Standing commitments, carried over from CLAUDE.md's non-negotiables and confirmed as binding:
+
+- All motion is gated behind `prefers-reduced-motion`; the site is fully usable and legible with motion off.
+- Semantic HTML, keyboard-accessible navigation, and visible focus states.
+- Animation causes no layout shift (CLS).
+- Performance and accessibility are both judged by Lighthouse, not vibes.
+- Lithuanian diacritics (ą č ė į š ų ū ž) must render correctly in every typeface used.
