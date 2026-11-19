@@ -1,0 +1,140 @@
+{
+  "common": {
+    "todo": "TODO"
+  },
+  "nav": {
+    "works": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "themeToggle": "Toggle theme",
+    "langSwitch": "Choose language",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "hero": {
+    "availability": "Available for new projects",
+    "location": "Web development studio in Lithuania · working with local businesses",
+    "headline": "We help your business grow in the digital space",
+    "subline": "We build fast, modern websites and online stores — from design to launch, with SEO built in.",
+    "stats": "{projects}+ projects delivered · {years} yrs experience"
+  },
+  "chip": {
+    "websites": "Websites",
+    "stores": "Online stores",
+    "seo": "SEO"
+  },
+  "cta": {
+    "viewWork": "View work",
+    "getInTouch": "Get in touch"
+  },
+  "metadata": {
+    "title": "teladevs — web development studio in Lithuania",
+    "description": "We build fast, modern websites and online stores — from design to launch, with SEO built in."
+  },
+  "projects": {
+    "meta": {
+      "title": "Work — teladevs",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    },
+    "heading": "Work",
+    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    "personalTag": "Personal project",
+    "externalLink": "Open live site",
+    "items": {
+      "kristupo-festivalis": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      },
+      "pokeliones": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      },
+      "naudoti-konteineriai": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      },
+      "monna-leona": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      },
+      "nt-svara": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      },
+      "vl-photography": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      }
+    }
+  },
+  "caseStudy": {
+    "backToAll": "All projects",
+    "clientLabel": "Client",
+    "yearLabel": "Year",
+    "roleLabel": "Role",
+    "liveLabel": "Live site",
+    "visitSite": "Visit site",
+    "problemTitle": "The challenge",
+    "builtTitle": "What we built",
+    "techTitle": "Tech stack",
+    "outcomeTitle": "The outcome",
+    "prevLabel": "Previous project",
+    "nextLabel": "Next project",
+    "ctaTitle": "Lorem ipsum dolor sit amet?",
+    "ctaBody": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    "items": {
+      "kristupo-festivalis": {
+        "metaTitle": "Kristupo festivalis — teladevs",
+        "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "client": "TODO",
+        "role": "TODO",
+        "problem": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+        "built": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+        "outcome": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "gallery1": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+        "gallery2": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+        "gallery3": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla."
+      }
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "How a project runs — teladevs",
+      "description": "Five stages from the first call to help after launch. One person responsible for the whole project."
+    },
+    "heading": "How a project runs",
+    "subhead": "From the first call to help after launch — five stages, one person.",
+    "contactLink": "Questions? Get in touch",
+    "stageLabel": "Stage {number}",
+    "stages": {
+      "call": {
+        "title": "First call",
+        "body": "We work out what your business needs and what you expect from the site. No commitment."
+      },
+      "design": {
+        "title": "Design",
+        "body": "You see how the site will look before a line of code is written. We adjust until it fits."
+      },
+      "build": {
+        "title": "Build",
+        "body": "We build a fast site, made for phones and ready for search engines."
+      },
+      "launch": {
+        "title": "Launch",
+        "body": "We move the site to your domain and check speed and SEO fundamentals."
+      },
+      "after": {
+        "title": "After launch",
+        "body": "Need a change? You write or call directly. The person who answers is the one who built your site."
+      }
+    },
+    "closeTitle": "One person, start to finish",
+    "closeBody": "No project managers, no handoffs. The person you speak to first is the one who writes your site's code."
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact — teladevs",
+      "description": "Phone, email and address. The person who answers is the one who'll build your site."
+    },
+    "heading": "Let's talk",
+    "subhead": "The person who answers is the one who'll build your site.",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "addressLabel": "Address",
+    "mapLink": "View on map"
+  }
+}

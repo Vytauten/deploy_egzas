@@ -1,0 +1,140 @@
+{
+  "common": {
+    "todo": "TODO"
+  },
+  "nav": {
+    "works": "Darbai",
+    "about": "Apie",
+    "contact": "Kontaktai",
+    "themeToggle": "Perjungti temą",
+    "langSwitch": "Pasirinkti kalbą",
+    "menuOpen": "Atidaryti meniu",
+    "menuClose": "Uždaryti meniu"
+  },
+  "hero": {
+    "availability": "Priimame naujus projektus",
+    "location": "Svetainių kūrimo studija Lietuvoje · dirbame su vietos verslais",
+    "headline": "Padedame Jūsų verslui augti skaitmeninėje erdvėje",
+    "subline": "Kuriame greitas, modernias svetaines ir el. parduotuves — nuo dizaino iki paleidimo, su SEO pagrindu.",
+    "stats": "{projects}+ įgyvendintų projektų · {years} m. patirtis"
+  },
+  "chip": {
+    "websites": "Tinklapiai",
+    "stores": "El. parduotuvės",
+    "seo": "SEO"
+  },
+  "cta": {
+    "viewWork": "Peržiūrėti darbus",
+    "getInTouch": "Susisiekti"
+  },
+  "metadata": {
+    "title": "teladevs — svetainių kūrimo studija Lietuvoje",
+    "description": "Kuriame greitas, modernias svetaines ir el. parduotuves — nuo dizaino iki paleidimo, su SEO pagrindu."
+  },
+  "projects": {
+    "meta": {
+      "title": "Darbai — teladevs",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    },
+    "heading": "Darbai",
+    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    "personalTag": "Asmeninis projektas",
+    "externalLink": "Atidaryti svetainę",
+    "items": {
+      "kristupo-festivalis": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      },
+      "pokeliones": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      },
+      "naudoti-konteineriai": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      },
+      "monna-leona": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      },
+      "nt-svara": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      },
+      "vl-photography": {
+        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+      }
+    }
+  },
+  "caseStudy": {
+    "backToAll": "Visi darbai",
+    "clientLabel": "Klientas",
+    "yearLabel": "Metai",
+    "roleLabel": "Vaidmuo",
+    "liveLabel": "Svetainė",
+    "visitSite": "Aplankyti svetainę",
+    "problemTitle": "Iššūkis",
+    "builtTitle": "Sprendimas",
+    "techTitle": "Technologijos",
+    "outcomeTitle": "Rezultatas",
+    "prevLabel": "Ankstesnis projektas",
+    "nextLabel": "Kitas projektas",
+    "ctaTitle": "Lorem ipsum dolor sit amet?",
+    "ctaBody": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    "items": {
+      "kristupo-festivalis": {
+        "metaTitle": "Kristupo festivalis — teladevs",
+        "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "client": "TODO",
+        "role": "TODO",
+        "problem": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
+        "built": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+        "outcome": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "gallery1": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+        "gallery2": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+        "gallery3": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla."
+      }
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Kaip vyksta darbas — teladevs",
+      "description": "Penki etapai nuo pirmo pokalbio iki pagalbos po paleidimo. Vienas žmogus, atsakingas už visą projektą."
+    },
+    "heading": "Kaip vyksta darbas",
+    "subhead": "Nuo pirmo pokalbio iki pagalbos po paleidimo — penki etapai, vienas žmogus.",
+    "contactLink": "Turite klausimų? Susisiekite",
+    "stageLabel": "{number} etapas",
+    "stages": {
+      "call": {
+        "title": "Pirmas pokalbis",
+        "body": "Išsiaiškiname, ko reikia jūsų verslui ir ko tikitės iš svetainės. Be įsipareigojimų."
+      },
+      "design": {
+        "title": "Dizainas",
+        "body": "Pamatote, kaip svetainė atrodys, dar prieš parašant pirmą kodo eilutę. Keičiame tol, kol tinka."
+      },
+      "build": {
+        "title": "Kūrimas",
+        "body": "Sukuriame greitą svetainę, pritaikytą telefonams ir paruoštą paieškos sistemoms."
+      },
+      "launch": {
+        "title": "Paleidimas",
+        "body": "Perkeliame svetainę į jūsų domeną ir patikriname greitį bei SEO pagrindus."
+      },
+      "after": {
+        "title": "Po paleidimo",
+        "body": "Prireikus pakeitimų — rašote arba skambinate tiesiogiai. Atsiliepia tas pats žmogus, kuris kūrė jūsų svetainę."
+      }
+    },
+    "closeTitle": "Vienas žmogus nuo pradžios iki pabaigos",
+    "closeBody": "Nėra projektų vadybininkų ir perdavimų. Tas pats žmogus, su kuriuo kalbate pirmą kartą, parašo ir jūsų svetainės kodą."
+  },
+  "contact": {
+    "meta": {
+      "title": "Kontaktai — teladevs",
+      "description": "Telefonas, el. paštas ir adresas. Atsiliepia tas pats žmogus, kuris kurs jūsų svetainę."
+    },
+    "heading": "Susisiekime",
+    "subhead": "Atsiliepia tas pats žmogus, kuris kurs jūsų svetainę.",
+    "phoneLabel": "Telefonas",
+    "emailLabel": "El. paštas",
+    "addressLabel": "Adresas",
+    "mapLink": "Žemėlapyje"
+  }
+}

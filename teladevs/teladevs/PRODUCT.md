@@ -51,14 +51,14 @@ Built and working:
 - Every user-facing string goes through next-intl message files; `lt.json` and `en.json` stay in sync, with no hardcoded copy.
 - Locale routing: `lt` unprefixed at the root, `en` under `/en`, the choice persisted in a `NEXT_LOCALE` cookie, and hreflang alternates with `lt` as `x-default`.
 - Light and dark themes, honouring system preference with a persisted toggle.
-- **Deployment:** self-hosted on a **Hostinger VPS** running Node — not Vercel. Both `teladevs.com` and `teladevs.lt` are owned and parked at Hostinger. Self-hosting means `next/image` optimisation needs `sharp` installed, and a `standalone` build output is likely wanted.
+- **Deployment:** self-hosted on a **Hostinger VPS** running Node — not Vercel. Both `teladevs.com` and `teladevs.lt` are owned and parked at Hostinger. **`teladevs.lt` is canonical** (confirmed 2026-11-19) and `teladevs.com` should 301 to it at the server. The published mailbox stays **info@teladevs.com** (confirmed 2026-11-19): the mail domain is deliberately independent of the canonical origin, and this address must not be "corrected" to match it. Self-hosting means `next/image` optimisation needs `sharp` installed, and a `standalone` build output is likely wanted.
 
 Explicitly undecided — **do not invent values for these**:
 
 - `year`, `type`, and `tech` are unset for all six projects in `data/projects.ts`. **Deliberately deferred to the end of the project** (confirmed 2026-11-19) — not an oversight to be helpfully filled in.
 - The hero stat line (`{projects}+ delivered`, `{years} experience`) has no real numbers and is deliberately not rendered.
 - All case-study narrative copy is lorem ipsum, **also deliberately deferred to the end of the project**.
-- **Canonical domain:** `teladevs.com` and `teladevs.lt` are both owned; which one is canonical is undecided. `lib/metadata.ts` currently assumes `.com`, and the choice drives `metadataBase`, hreflang, and the redirect direction.
+- The five process stages on `/about` ship with **copy authored by Claude, not by the owner** — the real working process was never stated. Stage 2 in particular promises the client sees designs before any code is written. Treat every stage as a claim to verify, not a description, and review before launch.
 
 ## Brand Commitments
 
