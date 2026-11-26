@@ -5,13 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
+import { STAGE_IDS } from "@/data/process";
 import { durations, eases, reveal, staggers } from "@/lib/motion";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-// Order is the content here: the spine draws downward as the reader
-// descends, so the sequence enacts the process it describes.
-const STAGE_IDS = ["call", "design", "build", "launch", "after"] as const;
 
 export default function ProcessStages() {
   const container = useRef<HTMLOListElement>(null);

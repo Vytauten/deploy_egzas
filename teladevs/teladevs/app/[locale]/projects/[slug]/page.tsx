@@ -154,26 +154,41 @@ export default async function CaseStudyPage({ params }: Props) {
           </section>
         </div>
 
-        {/* Gallery: alternating image / text rows */}
+        {/* Gallery: alternating image / text rows. The image column is a
+            fixed 400px so full-page screenshots stay a readable height; the
+            caption takes the rest of the width and sticks beside the shot. */}
         {galleryImages.length > 0 && (
           <div className="mx-auto mt-20 flex max-w-6xl flex-col gap-16 px-4 sm:mt-28 sm:gap-24 sm:px-6">
-            {galleryImages.map((image, index) => (
-              <section
-                key={index}
-                data-reveal
-                className="grid items-center gap-6 md:grid-cols-2 md:gap-12"
-              >
-                <ImagePlaceholder
-                  image={image}
-                  alt={`${project.name} ${index + 1}`}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className={`rounded-3xl ${index % 2 === 1 ? "md:order-2" : ""}`}
-                />
-                <p className="text-lg leading-relaxed text-muted">
-                  {tItem(`gallery${index + 1}`)}
-                </p>
-              </section>
-            ))}
+            {galleryImages.map((image, index) => {
+              const imageRight = index % 2 === 1;
+              return (
+                <section
+                  key={index}
+                  data-reveal
+                  className={`grid gap-6 md:gap-12 ${
+                    imageRight
+                      ? "md:grid-cols-[1fr_400px]"
+                      : "md:grid-cols-[400px_1fr]"
+                  }`}
+                >
+                  {/* self-start keeps the aspect ratio: a stretched grid item
+                      would get a definite height and override it. */}
+                  <ImagePlaceholder
+                    image={image}
+                    alt={`${project.name} ${index + 1}`}
+                    sizes="(min-width: 768px) 400px, 100vw"
+                    className={`self-start rounded-3xl ${imageRight ? "md:order-2" : ""}`}
+                  />
+                  {/* This wrapper stretches to the row height, giving the
+                      paragraph inside room to stick past a tall screenshot. */}
+                  <div>
+                    <p className="text-lg leading-relaxed text-muted md:sticky md:top-32">
+                      {tItem(`gallery${index + 1}`)}
+                    </p>
+                  </div>
+                </section>
+              );
+            })}
           </div>
         )}
 

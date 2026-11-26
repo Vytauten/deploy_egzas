@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import Nav from "@/components/layout/Nav";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -44,6 +45,7 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <ThemeProvider>
+            <SmoothScroll />
             <Nav />
             {children}
           </ThemeProvider>

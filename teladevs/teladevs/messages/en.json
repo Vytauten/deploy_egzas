@@ -13,10 +13,11 @@
   },
   "hero": {
     "availability": "Available for new projects",
-    "location": "Web development studio in Lithuania · working with local businesses",
-    "headline": "We help your business grow in the digital space",
-    "subline": "We build fast, modern websites and online stores — from design to launch, with SEO built in.",
-    "stats": "{projects}+ projects delivered · {years} yrs experience"
+    "location": "",
+    "headline": "I help your business grow in the digital space",
+    "subline": "I build fast, modern websites and online stores — from design to launch, with SEO built in.",
+    "stats": "{projects}+ projects delivered · {years} yrs experience",
+    "scrollCue": "Scroll down"
   },
   "chip": {
     "websites": "Websites",
@@ -27,9 +28,13 @@
     "viewWork": "View work",
     "getInTouch": "Get in touch"
   },
+  "home": {
+    "allWork": "All work",
+    "fullProcess": "The full process"
+  },
   "metadata": {
-    "title": "teladevs — web development studio in Lithuania",
-    "description": "We build fast, modern websites and online stores — from design to launch, with SEO built in."
+    "title": "teladevs — web developer based in Lithuania",
+    "description": "I build fast, modern websites and online stores — from design to launch, with SEO built in."
   },
   "projects": {
     "meta": {
@@ -42,22 +47,22 @@
     "externalLink": "Open live site",
     "items": {
       "kristupo-festivalis": {
-        "descriptor": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        "descriptor": "A music festival site with the programme and visitor information."
       },
       "pokeliones": {
-        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+        "descriptor": "A travel blog: stories and photographs from the road."
       },
       "naudoti-konteineriai": {
-        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+        "descriptor": "Shipping container sales and rental, plus temporary road plates."
       },
       "monna-leona": {
-        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+        "descriptor": "A dress label's site with its collection catalogue."
       },
       "nt-svara": {
-        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+        "descriptor": "A mobile cleaning service: paving and facade washing."
       },
       "vl-photography": {
-        "descriptor": "Lorem ipsum dolor sit amet, consectetur."
+        "descriptor": "My own photography portfolio: portraits, products, events."
       }
     }
   },
@@ -69,7 +74,7 @@
     "liveLabel": "Live site",
     "visitSite": "Visit site",
     "problemTitle": "The challenge",
-    "builtTitle": "What we built",
+    "builtTitle": "What I built",
     "techTitle": "Tech stack",
     "outcomeTitle": "The outcome",
     "prevLabel": "Previous project",
@@ -80,21 +85,21 @@
       "kristupo-festivalis": {
         "metaTitle": "Kristupo festivalis — teladevs",
         "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-        "client": "TODO",
-        "role": "TODO",
+        "client": "Kristupo festivalis, VšĮ",
+        "role": "Programmer",
         "problem": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
         "built": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
         "outcome": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
-        "gallery1": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
-        "gallery2": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
-        "gallery3": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla."
+        "gallery1": "What a visitor needs first — date, venue, start time — is visible before any scrolling; the programme and context wait below.",
+        "gallery2": "Each venue gets its own photograph and description, and a separate accessibility section explains how to get into the halls.",
+        "gallery3": "The audience figures use the same oversized orange type as the ticket discounts — one decision carried into another section."
       }
     }
   },
   "about": {
     "meta": {
       "title": "How a project runs — teladevs",
-      "description": "Five stages from the first call to help after launch. One person responsible for the whole project."
+      "description": "Five stages from the first call to help after launch. One person responsible for the whole project — me."
     },
     "heading": "How a project runs",
     "subhead": "From the first call to help after launch — five stages, one person.",
@@ -103,35 +108,35 @@
     "stages": {
       "call": {
         "title": "First call",
-        "body": "We work out what your business needs and what you expect from the site. No commitment."
+        "body": "I work out what your business needs and what you expect from the site. No commitment."
       },
       "design": {
         "title": "Design",
-        "body": "You see how the site will look before a line of code is written. We adjust until it fits."
+        "body": "You see how the site will look before a line of code is written. I adjust until it fits."
       },
       "build": {
         "title": "Build",
-        "body": "We build a fast site, made for phones and ready for search engines."
+        "body": "I build a fast site, made for phones and ready for search engines."
       },
       "launch": {
         "title": "Launch",
-        "body": "We move the site to your domain and check speed and SEO fundamentals."
+        "body": "I move the site to your domain and check speed and SEO fundamentals."
       },
       "after": {
         "title": "After launch",
-        "body": "Need a change? You write or call directly. The person who answers is the one who built your site."
+        "body": "Need a change? You write or call directly. The person who answers is me — the one who built your site."
       }
     },
     "closeTitle": "One person, start to finish",
-    "closeBody": "No project managers, no handoffs. The person you speak to first is the one who writes your site's code."
+    "closeBody": "No project managers, no handoffs. You talk to me, and I write your site's code."
   },
   "contact": {
     "meta": {
       "title": "Contact — teladevs",
-      "description": "Phone, email and address. The person who answers is the one who'll build your site."
+      "description": "Phone, email and address. The person who answers is me — the one who'll build your site."
     },
     "heading": "Let's talk",
-    "subhead": "The person who answers is the one who'll build your site.",
+    "subhead": "You reach me directly — the person who'll actually build your site.",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "addressLabel": "Address",

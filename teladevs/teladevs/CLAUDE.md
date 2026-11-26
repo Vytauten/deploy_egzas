@@ -6,12 +6,12 @@ Project context for Claude Code. Read this at the start of every session before 
 
 ## Overview
 
-Marketing site for **teladevs**, a web development studio in Lithuania run by one developer. It replaces an existing WordPress site. Its jobs, in order:
+Site for **teladevs** — one web developer in Lithuania, working with local businesses. It replaces an existing WordPress site. Its jobs, in order:
 
 1. Showcase client work as polished case studies
 2. Attract client work (clear contact + services path)
 
-Company voice ("mes" / "we") is a deliberate presentation choice for a one-person studio. Never imply a team, headcount, or colleagues: the direct line to the person who actually builds the site is the positioning, not something to hide.
+All copy is **first person singular** ("aš" / "I"), in both locales. The site used company voice until 2026-11-19, a holdover from working with a partner; it is retired. Never reintroduce "mes"/"we" and never imply a team — the direct line to the person who actually builds the site is the positioning, not something to hide.
 
 **[PRODUCT.md](PRODUCT.md) is the authority on product truth** — audience, positioning, confirmed facts, and what must never be fabricated. Where this file and PRODUCT.md disagree, PRODUCT.md wins.
 

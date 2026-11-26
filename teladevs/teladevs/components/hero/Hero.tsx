@@ -4,6 +4,7 @@ import HeroAnimator from "@/components/hero/HeroAnimator";
 import HeroBackground from "@/components/hero/HeroBackground";
 import HeroHeadline from "@/components/hero/HeroHeadline";
 import HeroVisual from "@/components/hero/HeroVisual";
+import ScrollCue from "@/components/hero/ScrollCue";
 
 export default async function Hero() {
   const locale = await getLocale();
@@ -83,6 +84,8 @@ export default async function Hero() {
           <HeroVisual />
         </div>
       </HeroAnimator>
+
+      <ScrollCue />
     </section>
   );
 }

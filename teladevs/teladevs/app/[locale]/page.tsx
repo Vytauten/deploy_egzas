@@ -4,6 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/metadata";
 import Hero from "@/components/hero/Hero";
+import HomeWork from "@/components/home/HomeWork";
+import HomeAbout from "@/components/home/HomeAbout";
+import HomeContact from "@/components/home/HomeContact";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -23,6 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// One continuous scroll: hero, then condensed Work, About and Contact,
+// each a way in to the full page rather than a copy of it. The standalone
+// routes stay the canonical versions and keep their own metadata.
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -30,6 +36,9 @@ export default async function HomePage({ params }: Props) {
   return (
     <main className="flex-1">
       <Hero />
+      <HomeWork />
+      <HomeAbout />
+      <HomeContact />
     </main>
   );
 }

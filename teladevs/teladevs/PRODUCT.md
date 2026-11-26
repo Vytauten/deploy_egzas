@@ -18,7 +18,7 @@ Explicitly **not** target audiences, confirmed 2026-11-19, so future work does n
 
 ## Product Purpose
 
-teladevs.com replaces an existing WordPress site. Its jobs, in order:
+teladevs.lt replaces an existing WordPress site. Its jobs, in order:
 
 1. Showcase client work as polished case studies.
 2. Attract client work through a clear contact and services path.
@@ -31,7 +31,7 @@ Success is enquiries from Lithuanian business owners who arrived, believed the w
 
 **A direct line to the person who builds it.** The one who designs the site and writes its code is the one the client talks to — no account manager, no handoff, no relay.
 
-This is truthful precisely because teladevs is one developer trading under a studio name. A multi-person agency cannot copy the claim without lying, which is what makes it defensible.
+This is truthful precisely because teladevs is one developer, and since 2026-11-19 the site says so in its own voice rather than hiding behind a plural. A multi-person agency cannot copy the claim without lying, which is what makes it defensible.
 
 ## Operating Context
 
@@ -55,7 +55,10 @@ Built and working:
 
 Explicitly undecided — **do not invent values for these**:
 
-- `year`, `type`, and `tech` are unset for all six projects in `data/projects.ts`. **Deliberately deferred to the end of the project** (confirmed 2026-11-19) — not an oversight to be helpfully filled in.
+- `year` and `type` are unset for all six projects in `data/projects.ts`. **Deliberately deferred to the end of the project** — not an oversight to be helpfully filled in.
+- `tech` is **resolved: all six are WordPress builds** (confirmed 2026-11-19).
+- **`type` cannot simply be filled in.** `ProjectCard` renders `project.type` raw, so a value like `"website"` would show untranslated on the Lithuanian page. It needs mapping to a message key first — setting the field alone would ship an English word into LT.
+- The six `/projects` card descriptors were **drafted by Claude on 2026-11-19 from the live sites' visible content** and need the owner's review. They describe what each site is and claim nothing about scope, results or dates. `projects.intro` and `projects.meta.description` are still lorem.
 - The hero stat line (`{projects}+ delivered`, `{years} experience`) has no real numbers and is deliberately not rendered.
 - All case-study narrative copy is lorem ipsum, **also deliberately deferred to the end of the project**.
 - The five process stages on `/about` ship with **copy authored by Claude, not by the owner** — the real working process was never stated. Stage 2 in particular promises the client sees designs before any code is written. Treat every stage as a claim to verify, not a description, and review before launch.
@@ -63,7 +66,7 @@ Explicitly undecided — **do not invent values for these**:
 ## Brand Commitments
 
 - **Name:** teladevs, displayed as the lowercase wordmark `teladevs`.
-- **Voice:** first-person plural — *"mes"* / *"we"* — used as a presentation choice for a one-person studio. Company voice is permitted; **implying a team, headcount, or colleagues is not.**
+- **Voice:** **first-person singular** — *"aš"* / *"I"* — across every surface and both locales. Confirmed 2026-11-19. The site previously used company voice (*"mes"* / *"we"*), which dated from a period when the owner worked with a partner; that arrangement ended and the plural was retired because a solo developer describing himself as "we" and then as "one person" on the next page reads as a contradiction. **Never reintroduce plural voice, and never imply a team, headcount, or colleagues.**
 - **Tagline** (CLAUDE.md): *"padėsime Jūsų verslui vystytis skaitmeninėje erdveje"*.
 - **Contact facts:** +370 620 31 139 · info@teladevs.com · Karmelitų g. 3, LT-01306 Vilnius.
 - **vlphotography.lt** is the owner's own photography portfolio, in a separate codebase. It appears in the work grid tagged as a personal project and must never be presented as client work.
@@ -81,7 +84,7 @@ Absences that future work **must not fabricate**: no testimonials, client quotes
 ## Product Principles
 
 1. **Proof before persuasion.** The work shown does the arguing. A claim that no evidence on hand supports does not ship.
-2. **One person, said plainly.** Company voice is allowed; implying a team is not. Honesty about size is a feature here, not a liability.
+2. **One person, said plainly.** The site speaks as *I*, not *we*. Being one developer is the product's advantage, not a weakness to dress up — the moment the copy inflates, the positioning it is selling stops being true.
 3. **Lithuanian first.** LT is the default language and the market; EN serves readers who need it and never outranks LT.
 4. **Nothing invented.** Placeholders stay visible until real facts replace them — a visible TODO beats a plausible fiction.
 5. **Access is the product.** The differentiator is reaching the builder directly, so anything that adds distance, gatekeeping, or anonymity works against what is being sold.

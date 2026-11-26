@@ -13,13 +13,11 @@ export type Project = {
   url: string;
   year: string | null; // TODO: real year — do not guess
   type: string | null; // TODO: machine tag (e.g. "website" | "store")
-  tech: string[]; // TODO: real stack per project
+  tech: string[]; // confirmed 2026-11-19: all six are WordPress builds
   images: ProjectImage[];
   featured: boolean;
   isPersonal: boolean;
 };
-
-const placeholderImage: ProjectImage = { src: null, aspect: 16 / 10 };
 
 // Landing-page screenshots of the live sites, all captured at a 1440x900
 // viewport and stored as 2304x1440 JPEGs in public/projects/.
@@ -28,21 +26,32 @@ const heroShot = (slug: string): ProjectImage => ({
   aspect: 16 / 10,
 });
 
+// Full-page captures of interior pages, shown in the case-study gallery.
+// `aspect` is the exact file width / height, so the reserved box matches the
+// image and nothing shifts when it loads.
+const galleryShot = (
+  slug: string,
+  index: number,
+  aspect: number,
+): ProjectImage => ({
+  src: `/projects/${slug}-${index}.jpg`,
+  aspect,
+});
+
 export const projects: Project[] = [
   {
     slug: "kristupo-festivalis",
     name: "Kristupo festivalis",
     url: "https://kristupofestivalis.lt",
-    year: null,
+    year: "2021",
     type: null,
-    tech: [],
+    tech: ["WordPress"],
     // Hero image + three gallery images on the case-study page.
-    // TODO: real gallery shots (interior pages, detail views).
     images: [
       heroShot("kristupo-festivalis"),
-      placeholderImage,
-      placeholderImage,
-      placeholderImage,
+      galleryShot("kristupo-festivalis", 1, 1400 / 1990),
+      galleryShot("kristupo-festivalis", 2, 1400 / 3184),
+      galleryShot("kristupo-festivalis", 3, 1400 / 2917),
     ],
     featured: true,
     isPersonal: false,
@@ -53,7 +62,7 @@ export const projects: Project[] = [
     url: "https://www.pokeliones.lt",
     year: null,
     type: null,
-    tech: [],
+    tech: ["WordPress"],
     images: [heroShot("pokeliones")],
     featured: false,
     isPersonal: false,
@@ -64,7 +73,7 @@ export const projects: Project[] = [
     url: "https://naudotikonteineriai.lt",
     year: null,
     type: null,
-    tech: [],
+    tech: ["WordPress"],
     images: [heroShot("naudoti-konteineriai")],
     featured: false,
     isPersonal: false,
@@ -75,7 +84,7 @@ export const projects: Project[] = [
     url: "https://monnaleona.lt",
     year: null,
     type: null,
-    tech: [],
+    tech: ["WordPress"],
     images: [heroShot("monna-leona")],
     featured: false,
     isPersonal: false,
@@ -86,7 +95,7 @@ export const projects: Project[] = [
     url: "https://www.ntsvara.lt",
     year: null,
     type: null,
-    tech: [],
+    tech: ["WordPress"],
     images: [heroShot("nt-svara")],
     featured: false,
     isPersonal: false,
@@ -97,7 +106,7 @@ export const projects: Project[] = [
     url: "https://vlphotography.lt",
     year: null,
     type: null,
-    tech: [],
+    tech: ["WordPress"],
     images: [heroShot("vl-photography")],
     featured: false,
     isPersonal: true,
