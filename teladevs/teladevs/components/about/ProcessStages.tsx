@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useTranslations } from "next-intl";
 import { STAGE_IDS } from "@/data/process";
-import { durations, eases, reveal, staggers } from "@/lib/motion";
+import { attachReveal } from "@/lib/reveal";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -29,10 +29,6 @@ export default function ProcessStages() {
         );
         if (stages.length === 0) return;
 
-        // Hidden states are set pre-paint here, never in CSS, so the
-        // content is whole for crawlers and with JavaScript disabled.
-        gsap.set(stages, { autoAlpha: 0, y: reveal.distance });
-
         // One connector per gap, each filling as the reader passes it:
         // the spine draws downward and stops at the final marker.
         segments.forEach((segment) => {
@@ -52,18 +48,9 @@ export default function ProcessStages() {
           );
         });
 
-        ScrollTrigger.batch(stages, {
-          start: reveal.start,
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              autoAlpha: 1,
-              y: 0,
-              duration: durations.base,
-              ease: eases.out.gsap,
-              stagger: staggers.items,
-            }),
-        });
+        // Same reversible reveal as the rest of the site: the stages
+        // return if the reader scrolls back up the spine.
+        attachReveal(stages);
       });
     },
     { scope: container }

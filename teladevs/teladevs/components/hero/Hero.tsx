@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import HeroAnimator from "@/components/hero/HeroAnimator";
-import HeroBackground from "@/components/hero/HeroBackground";
 import HeroHeadline from "@/components/hero/HeroHeadline";
 import HeroVisual from "@/components/hero/HeroVisual";
 import ScrollCue from "@/components/hero/ScrollCue";
@@ -16,7 +15,6 @@ export default async function Hero() {
 
   return (
     <section className="relative overflow-hidden px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24 h-screen">
-      <HeroBackground />
       {/* key={locale} remounts the animator on language switch, so the old
           SplitText/timeline is reverted and the new string is split fresh.
           `relative` keeps the content above the absolutely positioned

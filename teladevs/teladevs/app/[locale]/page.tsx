@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/metadata";
+import HeroBackground from "@/components/hero/HeroBackground";
 import Hero from "@/components/hero/Hero";
 import HomeWork from "@/components/home/HomeWork";
 import HomeAbout from "@/components/home/HomeAbout";
@@ -34,7 +35,10 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <main className="flex-1">
+    <main className="relative flex-1">
+      {/* Mounted here, not in Hero, so the gradient backs the whole scroll
+          and only this route gets it. Other pages keep the flat surface. */}
+      <HeroBackground />
       <Hero />
       <HomeWork />
       <HomeAbout />

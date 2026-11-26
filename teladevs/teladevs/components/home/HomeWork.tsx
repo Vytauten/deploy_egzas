@@ -29,14 +29,18 @@ export default async function HomeWork() {
           {t("heading")}
         </h2>
 
+        {/* These cards slide rather than wipe: each is taller than the
+            viewport band its entrance runs across, so a clip would do most
+            of its work off-screen. Sliding reads at any height, and carries
+            the image and its caption up together as one block. */}
         <ul className="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2">
           {featured.map((project) => (
-            <li key={project.slug} data-clip className="sm:col-span-2">
+            <li key={project.slug} data-reveal className="sm:col-span-2">
               <ProjectCard project={project} featured />
             </li>
           ))}
           {rest.map((project) => (
-            <li key={project.slug} data-clip>
+            <li key={project.slug} data-reveal>
               <ProjectCard project={project} />
             </li>
           ))}

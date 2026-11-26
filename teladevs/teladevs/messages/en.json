@@ -39,10 +39,10 @@
   "projects": {
     "meta": {
       "title": "Work — teladevs",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      "description": "Six WordPress sites: five for businesses in Lithuania and one my own photography portfolio."
     },
     "heading": "Work",
-    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    "intro": "Six sites — five for businesses in Lithuania and one of my own. All built with WordPress.",
     "personalTag": "Personal project",
     "externalLink": "Open live site",
     "items": {
@@ -79,12 +79,12 @@
     "outcomeTitle": "The outcome",
     "prevLabel": "Previous project",
     "nextLabel": "Next project",
-    "ctaTitle": "Lorem ipsum dolor sit amet?",
-    "ctaBody": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    "ctaTitle": "Have a project like this?",
+    "ctaBody": "Write or call — you reach me directly, the same person who'll build your site.",
     "items": {
       "kristupo-festivalis": {
         "metaTitle": "Kristupo festivalis — teladevs",
-        "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "metaDescription": "The Kristupo festivalis site: the programme, visitor information and a page for sponsors.",
         "client": "Kristupo festivalis, VšĮ",
         "role": "Programmer",
         "problem": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",

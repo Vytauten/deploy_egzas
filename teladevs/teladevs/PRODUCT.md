@@ -58,9 +58,11 @@ Explicitly undecided — **do not invent values for these**:
 - `year` and `type` are unset for all six projects in `data/projects.ts`. **Deliberately deferred to the end of the project** — not an oversight to be helpfully filled in.
 - `tech` is **resolved: all six are WordPress builds** (confirmed 2026-11-19).
 - **`type` cannot simply be filled in.** `ProjectCard` renders `project.type` raw, so a value like `"website"` would show untranslated on the Lithuanian page. It needs mapping to a message key first — setting the field alone would ship an English word into LT.
-- The six `/projects` card descriptors were **drafted by Claude on 2026-11-19 from the live sites' visible content** and need the owner's review. They describe what each site is and claim nothing about scope, results or dates. `projects.intro` and `projects.meta.description` are still lorem.
+- The six `/projects` card descriptors were **drafted by Claude on 2026-11-19 from the live sites' visible content** and need the owner's review. They describe what each site is and claim nothing about scope, results or dates.
+- `projects.intro`, `projects.meta.description`, the case-study CTA and the Kristupas `metaDescription` were **written by Claude on 2026-11-26** from facts already established here (six sites, five client and one personal, all WordPress) plus the approved first-person positioning. They assert no outcome, metric or date, and need the owner's review.
 - The hero stat line (`{projects}+ delivered`, `{years} experience`) has no real numbers and is deliberately not rendered.
-- All case-study narrative copy is lorem ipsum, **also deliberately deferred to the end of the project**.
+- `client` and `role` for Kristupo festivalis were **filled in by the owner** (confirmed in the working tree on 2026-11-26): client `Kristupo festivalis, VšĮ`, role `Programuotojas` / `Programmer`. The role is **programmer, not designer** — so nothing on the site may claim authorship of that site's design. The three gallery captions were written to describe what the design does without claiming who decided it, and must stay that way.
+- `problem`, `built` and `outcome` are **still lorem ipsum** and cannot be written by Claude: they need facts only the owner holds. Everything else on the case study is now real.
 - The five process stages on `/about` ship with **copy authored by Claude, not by the owner** — the real working process was never stated. Stage 2 in particular promises the client sees designs before any code is written. Treat every stage as a claim to verify, not a description, and review before launch.
 
 ## Brand Commitments

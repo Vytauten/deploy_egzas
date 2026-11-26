@@ -39,10 +39,10 @@
   "projects": {
     "meta": {
       "title": "Darbai — teladevs",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      "description": "Šešios su WordPress sukurtos svetainės: penkios Lietuvos verslams ir viena mano paties fotografijos portfolio."
     },
     "heading": "Darbai",
-    "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    "intro": "Šešios svetainės — penkios Lietuvos verslams ir viena mano paties. Visos sukurtos su WordPress.",
     "personalTag": "Asmeninis projektas",
     "externalLink": "Atidaryti svetainę",
     "items": {
@@ -79,12 +79,12 @@
     "outcomeTitle": "Rezultatas",
     "prevLabel": "Ankstesnis projektas",
     "nextLabel": "Kitas projektas",
-    "ctaTitle": "Lorem ipsum dolor sit amet?",
-    "ctaBody": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.",
+    "ctaTitle": "Turite panašų projektą?",
+    "ctaBody": "Parašykite arba paskambinkite — atsiliepiu aš, tas pats žmogus, kuris kurs jūsų svetainę.",
     "items": {
       "kristupo-festivalis": {
         "metaTitle": "Kristupo festivalis — teladevs",
-        "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "metaDescription": "Kristupo festivalio svetainė: programa, informacija lankytojams ir puslapis rėmėjams.",
         "client": "Kristupo festivalis, VšĮ",
         "role": "Programuotojas",
         "problem": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",

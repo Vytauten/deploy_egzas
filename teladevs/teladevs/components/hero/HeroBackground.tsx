@@ -5,8 +5,14 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { durations, eases } from "@/lib/motion";
 
-// Soft gradient layers behind the hero that drift subtly toward the
-// pointer. Static under prefers-reduced-motion and on touch devices.
+// Soft gradient layers behind the home page that drift subtly toward
+// the pointer. Static under prefers-reduced-motion and on touch devices.
+//
+// Fixed to the viewport, not to a section: the blobs are sized in
+// percentages, so a viewport-sized box keeps them exactly as they were
+// in the full-height hero while the wash carries on down the page.
+// Negative z-index puts it under all content but still above the canvas
+// background that <body> propagates, so nothing needs a raised z-index.
 export default function HeroBackground() {
   const container = useRef<HTMLDivElement>(null);
 
@@ -55,7 +61,7 @@ export default function HeroBackground() {
     <div
       ref={container}
       aria-hidden="true"
-      className="absolute inset-0 overflow-hidden"
+      className="fixed inset-0 -z-10 overflow-hidden"
     >
       <div
         data-gradient
