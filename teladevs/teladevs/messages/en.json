@@ -42,7 +42,7 @@
       "description": "Six WordPress sites: five for businesses in Lithuania and one my own photography portfolio."
     },
     "heading": "Work",
-    "intro": "Six sites — five for businesses in Lithuania and one of my own. All built with WordPress.",
+    "intro": "Selected websites I've developed, primarily for Lithuanian businesses.",
     "personalTag": "Personal project",
     "externalLink": "Open live site",
     "items": {
@@ -87,9 +87,9 @@
         "metaDescription": "The Kristupo festivalis site: the programme, visitor information and a page for sponsors.",
         "client": "Kristupo festivalis, VšĮ",
         "role": "Programmer",
-        "problem": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
-        "built": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
-        "outcome": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "problem": "The festival needed a new, modern website — one that laid out the programme, the venues and the visitor information clearly, and that looked as considered as the event itself.",
+        "built": "A web designer produced the design as Photoshop mockups, and I programmed it: I turned those mockups into a working WordPress site — the programme pages, the concert and venue descriptions, the ticket and visitor-information sections, the page for sponsors. All the text and imagery is set up so it can be edited without a developer.",
+        "outcome": "The site launched exactly as the mockups laid it out. The festival's own team keeps the programme, the concert descriptions and the visitor information up to date — they no longer need to call me for every change to a season.",
         "gallery1": "What a visitor needs first — date, venue, start time — is visible before any scrolling; the programme and context wait below.",
         "gallery2": "Each venue gets its own photograph and description, and a separate accessibility section explains how to get into the halls.",
         "gallery3": "The audience figures use the same oversized orange type as the ticket discounts — one decision carried into another section."

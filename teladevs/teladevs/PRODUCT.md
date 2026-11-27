@@ -33,6 +33,8 @@ Success is enquiries from Lithuanian business owners who arrived, believed the w
 
 This is truthful precisely because teladevs is one developer, and since 2026-11-19 the site says so in its own voice rather than hiding behind a plural. A multi-person agency cannot copy the claim without lying, which is what makes it defensible.
 
+**Design authorship varies by project** (owner, 2026-11-27): some sites the owner designs; for others an external designer is hired. The code and the client relationship are the owner's either way, which is what the claim above promises — so **the claim stays exactly as written** and is not to be softened or re-flagged. What does not vary: per-project copy may never claim authorship of a design that was someone else's, so a case study names the designer's role when one was hired (see Kristupo festivalis).
+
 ## Operating Context
 
 - **One person, end to end.** Design, build, launch, and aftercare are delivered by the same individual.
@@ -62,7 +64,7 @@ Explicitly undecided — **do not invent values for these**:
 - `projects.intro`, `projects.meta.description`, the case-study CTA and the Kristupas `metaDescription` were **written by Claude on 2026-11-26** from facts already established here (six sites, five client and one personal, all WordPress) plus the approved first-person positioning. They assert no outcome, metric or date, and need the owner's review.
 - The hero stat line (`{projects}+ delivered`, `{years} experience`) has no real numbers and is deliberately not rendered.
 - `client` and `role` for Kristupo festivalis were **filled in by the owner** (confirmed in the working tree on 2026-11-26): client `Kristupo festivalis, VšĮ`, role `Programuotojas` / `Programmer`. The role is **programmer, not designer** — so nothing on the site may claim authorship of that site's design. The three gallery captions were written to describe what the design does without claiming who decided it, and must stay that way.
-- `problem`, `built` and `outcome` are **still lorem ipsum** and cannot be written by Claude: they need facts only the owner holds. Everything else on the case study is now real.
+- `problem`, `built` and `outcome` for Kristupo festivalis were **stated by the owner on 2026-11-27** and written up by Claude from those facts alone: the festival wanted a new, modern site; an external **web designer supplied the design as Photoshop mockups**; the owner **programmed** it; the client can **manage the content themselves**. No metric, date or outcome number was added. The whole case study is now real copy.
 - The five process stages on `/about` ship with **copy authored by Claude, not by the owner** — the real working process was never stated. Stage 2 in particular promises the client sees designs before any code is written. Treat every stage as a claim to verify, not a description, and review before launch.
 
 ## Brand Commitments

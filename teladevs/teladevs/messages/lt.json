@@ -42,7 +42,7 @@
       "description": "Šešios su WordPress sukurtos svetainės: penkios Lietuvos verslams ir viena mano paties fotografijos portfolio."
     },
     "heading": "Darbai",
-    "intro": "Šešios svetainės — penkios Lietuvos verslams ir viena mano paties. Visos sukurtos su WordPress.",
+    "intro": "Atrinkti mano kurti tinklalapiai, daugiausia skirti Lietuvos verslams.",
     "personalTag": "Asmeninis projektas",
     "externalLink": "Atidaryti svetainę",
     "items": {
@@ -87,9 +87,9 @@
         "metaDescription": "Kristupo festivalio svetainė: programa, informacija lankytojams ir puslapis rėmėjams.",
         "client": "Kristupo festivalis, VšĮ",
         "role": "Programuotojas",
-        "problem": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.",
-        "built": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
-        "outcome": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.",
+        "problem": "Festivaliui reikėjo naujos, modernios svetainės — tokios, kurioje programa, koncertų erdvės ir informacija lankytojams būtų pateikti aiškiai, o pati svetainė atrodytų taip pat solidžiai kaip renginys.",
+        "built": "Dizainą Photoshop maketais paruošė svetainių dizaineris, o aš jį suprogramavau: perkėliau maketus į veikiančią WordPress svetainę — programos puslapius, koncertų ir erdvių aprašymus, bilietų bei lankytojo informacijos skiltis, puslapį rėmėjams. Visą tekstinį ir vaizdinį turinį sutvarkiau taip, kad jį būtų galima redaguoti be programuotojo.",
+        "outcome": "Svetainė paleista tokia, kokia buvo suplanuota maketuose. Programą, koncertų aprašymus ir informaciją lankytojams festivalio komanda atnaujina pati — kiekvienam sezono pakeitimui manęs kviesti nebereikia.",
         "gallery1": "Svarbiausia lankytojui informacija — data, vieta, pradžia — matoma dar neslinkus puslapio žemyn; programa ir kontekstas laukia po ja.",
         "gallery2": "Kiekviena koncertų erdvė turi savo nuotrauką ir aprašymą, o prieinamumo skyrius atskirai paaiškina, kaip patekti į sales.",
         "gallery3": "Auditorijos skaičiai pateikti ta pačia stambia oranžine tipografika kaip ir bilietų nuolaidos — vienas sprendimas, pritaikytas kitai skilčiai."
