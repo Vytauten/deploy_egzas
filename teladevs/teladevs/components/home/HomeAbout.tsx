@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { STAGE_IDS } from "@/data/process";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import SectionLink from "@/components/home/SectionLink";
+import { PAN_RIGHT } from "@/components/motion/PanTransition";
 
 // The condensed process: the five stage titles in order, without their
 // bodies. The sequence is the point here; /about carries the detail.
@@ -41,7 +42,9 @@ export default async function HomeAbout() {
         </ol>
 
         <div data-reveal className="mt-12 sm:mt-16">
-          <SectionLink href="/about">{tHome("fullProcess")}</SectionLink>
+          <SectionLink href="/about" transitionTypes={[PAN_RIGHT]}>
+            {tHome("fullProcess")}
+          </SectionLink>
         </div>
       </ScrollReveal>
     </section>

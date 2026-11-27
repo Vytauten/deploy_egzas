@@ -13,6 +13,17 @@ import { durations, eases } from "@/lib/motion";
 // in the full-height hero while the wash carries on down the page.
 // Negative z-index puts it under all content but still above the canvas
 // background that <body> propagates, so nothing needs a raised z-index.
+//
+// During the route pan the wash is lifted into its own snapshot layer so it
+// holds still instead of sliding with the page. That lift also drops it out
+// of the normal paint order, which globals.css puts back with an explicit
+// z-index on the group.
+//
+// The name is set in CSS rather than through React's <ViewTransition>: an
+// exiting ancestor boundary swallows a nested one, so React never captured
+// this layer separately during the pan. A CSS name does capture it on every
+// navigation, so globals.css drops the old layer by default and only lets
+// it linger for the pan.
 export default function HeroBackground() {
   const container = useRef<HTMLDivElement>(null);
 
@@ -61,6 +72,7 @@ export default function HeroBackground() {
     <div
       ref={container}
       aria-hidden="true"
+      style={{ viewTransitionName: "hero-gradient" }}
       className="fixed inset-0 -z-10 overflow-hidden"
     >
       <div

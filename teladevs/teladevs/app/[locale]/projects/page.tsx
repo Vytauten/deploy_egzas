@@ -6,6 +6,7 @@ import { localeAlternates } from "@/lib/metadata";
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ScrollReveal from "@/components/motion/ScrollReveal";
+import PanTransition from "@/components/motion/PanTransition";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -34,30 +35,32 @@ export default async function ProjectsPage({ params }: Props) {
   const rest = projects.filter((p) => !p.featured);
 
   return (
-    <main className="flex-1 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
-      <ScrollReveal className="mx-auto max-w-6xl">
-        <h1
-          data-reveal
-          className="text-4xl font-semibold tracking-tight sm:text-5xl"
-        >
-          {t("heading")}
-        </h1>
-        <p data-reveal className="mt-4 max-w-2xl text-lg text-muted">
-          {t("intro")}
-        </p>
-        <ul className="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2">
-          {featured.map((project) => (
-            <li key={project.slug} data-reveal className="sm:col-span-2">
-              <ProjectCard project={project} featured />
-            </li>
-          ))}
-          {rest.map((project) => (
-            <li key={project.slug} data-reveal>
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
-      </ScrollReveal>
-    </main>
+    <PanTransition>
+      <main className="flex-1 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
+        <ScrollReveal className="mx-auto max-w-6xl">
+          <h1
+            data-reveal
+            className="text-4xl font-semibold tracking-tight sm:text-5xl"
+          >
+            {t("heading")}
+          </h1>
+          <p data-reveal className="mt-4 max-w-2xl text-lg text-muted">
+            {t("intro")}
+          </p>
+          <ul className="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2">
+            {featured.map((project) => (
+              <li key={project.slug} data-reveal className="sm:col-span-2">
+                <ProjectCard project={project} featured />
+              </li>
+            ))}
+            {rest.map((project) => (
+              <li key={project.slug} data-reveal>
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </ScrollReveal>
+      </main>
+    </PanTransition>
   );
 }

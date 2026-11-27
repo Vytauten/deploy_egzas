@@ -26,7 +26,11 @@ export default function Nav() {
   ] as const;
 
   return (
+    // Named so the route pan leaves the header alone: a sliding header
+    // removes the one fixed reference the eye needs to read the content
+    // as having moved rather than the whole viewport.
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         solid
           ? "border-b border-border bg-background/80 backdrop-blur"

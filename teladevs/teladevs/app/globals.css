@@ -52,3 +52,140 @@ html {
   scrollbar-color: var(--border) transparent;
   scrollbar-width: thin;
 }
+
+/* ---------------------------------------------------------------------- */
+/* Route pans from the home page                                          */
+/* ---------------------------------------------------------------------- */
+
+/* The pages sit side by side on one wide canvas: /projects to the left of
+   home, /about to the right. A tagged link pans the camera that way — one
+   page leaves while the next arrives from the opposite edge, at the same
+   speed and with no fade, so the two snapshots read as one surface sliding
+   past rather than two pages swapping.
+
+   Which link pans which way is set in the markup, by the transition type
+   it carries. Nothing here needs changing to re-point a link. */
+:root {
+  --pan-duration: 700ms;
+  --pan-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* 100% is the snapshot's own width, i.e. the viewport, so these stay right
+   whether or not a scrollbar is taking space. */
+@keyframes pan-exit-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pan-enter-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes pan-exit-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes pan-enter-from-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pan-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Leftward: /projects is the page to the left, so home leaves rightward
+     and /projects arrives from the left. */
+  ::view-transition-old(.pan-left) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-exit-right;
+  }
+
+  ::view-transition-new(.pan-left) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-enter-from-left;
+  }
+
+  /* Rightward: the mirror, for /about. */
+  ::view-transition-old(.pan-right) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-exit-left;
+  }
+
+  ::view-transition-new(.pan-right) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-enter-from-right;
+  }
+
+  /* Rebuilds the paint order the named layers lose by being lifted out of
+     the page snapshot: base surface (root) < gradient < page < header. */
+  ::view-transition-group(hero-gradient) {
+    z-index: 1;
+  }
+
+  ::view-transition-group(.pan-left),
+  ::view-transition-group(.pan-right) {
+    z-index: 2;
+  }
+
+  /* Naming the wash lifts it out of the page snapshot on every route
+     change, not just these. Dropping the old layer by default keeps it from
+     hanging over whatever page an untagged link leads to. */
+  ::view-transition-old(hero-gradient) {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* On a pan it is wanted: the wash belongs to the room, so it holds its
+     position while the page slides out from under it, then fades over the
+     same beat rather than popping once the next page has landed.
+     The two selectors are separate because listing both types in one
+     :active-view-transition-type() would require both to be active. */
+  :root:active-view-transition-type(pan-left)::view-transition-old(hero-gradient),
+  :root:active-view-transition-type(pan-right)::view-transition-old(hero-gradient) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-fade-out;
+    opacity: 1;
+  }
+
+  /* Both base snapshots are the same colour, so crossfading them only adds
+     a flicker. Holding them still keeps the surface continuous — and keeps
+     every untagged navigation the instant swap it was before view
+     transitions were switched on. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  /* The header is the fixed reference that makes a pan read as content
+     moving rather than the whole viewport. display:none on the old snapshot
+     avoids a flash of two headers. */
+  ::view-transition-group(site-header) {
+    animation: none;
+    z-index: 100;
+  }
+
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+}
+
+/* A full-viewport horizontal slide is the motion most likely to cause
+   trouble for a motion-sensitive visitor, so it is removed outright rather
+   than shortened. Content then swaps instantly, the browser's own default. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

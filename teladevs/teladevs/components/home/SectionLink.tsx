@@ -23,14 +23,19 @@ function ArrowIcon() {
 // condensed version is never a dead end.
 export default function SectionLink({
   href,
+  transitionTypes,
   children,
 }: {
   href: "/projects" | "/about" | "/contact";
+  // Tags the navigation so a <ViewTransition> on either page can pick a
+  // directional animation. Left off, the link navigates with no animation.
+  transitionTypes?: string[];
   children: React.ReactNode;
 }) {
   return (
     <Link
       href={href}
+      transitionTypes={transitionTypes}
       className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       {children}

@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ScrollReveal from "@/components/motion/ScrollReveal";
 import SectionLink from "@/components/home/SectionLink";
+import { PAN_LEFT } from "@/components/motion/PanTransition";
 
 // The home page shows a taste, not the archive: the featured project at
 // full width, then the next two in data order — two fills the grid row
@@ -47,7 +48,9 @@ export default async function HomeWork() {
         </ul>
 
         <div data-reveal className="mt-12 sm:mt-16">
-          <SectionLink href="/projects">{tHome("allWork")}</SectionLink>
+          <SectionLink href="/projects" transitionTypes={[PAN_LEFT]}>
+            {tHome("allWork")}
+          </SectionLink>
         </div>
       </ScrollReveal>
     </section>

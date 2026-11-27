@@ -8,6 +8,7 @@ import Hero from "@/components/hero/Hero";
 import HomeWork from "@/components/home/HomeWork";
 import HomeAbout from "@/components/home/HomeAbout";
 import HomeContact from "@/components/home/HomeContact";
+import PanTransition from "@/components/motion/PanTransition";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -35,14 +36,16 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <main className="relative flex-1">
-      {/* Mounted here, not in Hero, so the gradient backs the whole scroll
-          and only this route gets it. Other pages keep the flat surface. */}
-      <HeroBackground />
-      <Hero />
-      <HomeWork />
-      <HomeAbout />
-      <HomeContact />
-    </main>
+    <PanTransition>
+      <main className="relative flex-1">
+        {/* Mounted here, not in Hero, so the gradient backs the whole scroll
+            and only this route gets it. Other pages keep the flat surface. */}
+        <HeroBackground />
+        <Hero />
+        <HomeWork />
+        <HomeAbout />
+        <HomeContact />
+      </main>
+    </PanTransition>
   );
 }
