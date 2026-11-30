@@ -40,8 +40,12 @@ export const localeRewrite = {
   sweep: 0.45,
 } as const;
 
+// `chars` was 0.02. The Lithuanian headline runs to about 46 characters,
+// so that spent 0.9s on the stagger alone before the rest of the hero
+// could begin — the reveal read as slow rather than deliberate, and the
+// page sat without a visible call to action for well over a second.
 export const staggers = {
-  chars: 0.02,
+  chars: 0.012,
   items: 0.08,
 } as const;
 

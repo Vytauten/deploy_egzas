@@ -11,6 +11,21 @@
   --border: #e4e6ea;
   --accent: #2f5df4;
   --success: #15803d;
+
+  /* --border is a separator: at 1.2:1 against the page it is meant to be
+     half-seen. A control whose shape is its only affordance needs more
+     than that, so interactive outlines use --edge, which clears the 3:1
+     WCAG 1.4.11 floor for non-text contrast. Keep the two apart: widening
+     --border would put heavy lines around every quiet surface. */
+  --edge: #868d98;
+
+  /* Two light sources of different temperature, for the hero's glass.
+     Cool key from the accent, warm counter-light opposite it — a lighting
+     decision, which is why they are not one gradient. These replace the
+     decorative use of --success, a semantic token that had no business
+     tinting a hero and read as a green cast in dark mode. */
+  --decor-cool: #2f5df4;
+  --decor-warm: #e07a3f;
 }
 
 .dark {
@@ -21,6 +36,11 @@
   --border: #262a31;
   --accent: #7c96fd;
   --success: #4ade80;
+
+  --edge: #636b78;
+
+  --decor-cool: #7c96fd;
+  --decor-warm: #e2944f;
 }
 
 @theme inline {
@@ -31,6 +51,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-success: var(--success);
+  --color-edge: var(--edge);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -73,6 +94,75 @@ body {
       box-shadow var(--theme-fade) ease-out,
       text-decoration-color var(--theme-fade) ease-out,
       outline-color var(--theme-fade) ease-out;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Material                                                               */
+/* ---------------------------------------------------------------------- */
+
+/* A sheet of glass. It frosts whatever light sits behind it, catches a
+   highlight along its top edge where the light would actually land, and
+   casts two shadows: a near one that seats it and a far one that lifts
+   it off the page. Both carry an offset and a blur — a shadow with
+   neither is a coloured halo, which is decoration rather than depth.
+
+   The blur here is doing optical work, not dressing: there is a
+   two-temperature light field behind these sheets, and frosting is what
+   makes the stack read as depth rather than as flat overlapping boxes. */
+.sheet {
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  box-shadow:
+    0 24px 60px -24px color-mix(in oklab, #000 55%, transparent),
+    0 4px 12px -6px color-mix(in oklab, #000 30%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #fff 50%, transparent);
+}
+
+.dark .sheet {
+  border-color: color-mix(in oklab, #fff 12%, transparent);
+  background: color-mix(in oklab, var(--surface) 50%, transparent);
+  box-shadow:
+    0 24px 60px -24px rgb(0 0 0 / 0.75),
+    0 4px 12px -6px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 color-mix(in oklab, #fff 10%, transparent);
+}
+
+/* Both hero buttons sit on the page rather than in it. One raise rule for
+   the pair, so the primary and the secondary answer the pointer in the
+   same language — they used to disagree, one fading its opacity while the
+   other changed its background. */
+.raise {
+  box-shadow:
+    0 10px 24px -14px color-mix(in oklab, #000 55%, transparent),
+    0 2px 5px -3px color-mix(in oklab, #000 30%, transparent);
+}
+
+.dark .raise {
+  box-shadow:
+    0 10px 24px -14px rgb(0 0 0 / 0.8),
+    0 2px 5px -3px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .raise {
+    transition:
+      box-shadow 220ms cubic-bezier(0.215, 0.61, 0.355, 1),
+      transform 220ms cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  .raise:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 18px 36px -16px color-mix(in oklab, #000 55%, transparent),
+      0 3px 8px -4px color-mix(in oklab, #000 32%, transparent);
+  }
+
+  .dark .raise:hover {
+    box-shadow:
+      0 18px 36px -16px rgb(0 0 0 / 0.85),
+      0 3px 8px -4px rgb(0 0 0 / 0.6);
   }
 }
 

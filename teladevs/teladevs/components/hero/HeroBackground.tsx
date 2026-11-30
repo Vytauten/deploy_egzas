@@ -75,17 +75,23 @@ export default function HeroBackground() {
       style={{ viewTransitionName: "hero-gradient" }}
       className="fixed inset-0 -z-10 overflow-hidden"
     >
+      {/* The warm layer used to be bg-success/10. --success is a semantic
+          token — it means "this went well" — and borrowing it for scenery
+          meant the page wash changed meaning along with the status colour;
+          over the near-black dark background it also came out as a green
+          cast fighting the blue. --decor-warm is its own decorative tone,
+          and the cool/warm pair is what the hero's glass is lit by. */}
       <div
         data-gradient
-        className="absolute -top-[10%] left-[-15%] h-[55%] w-[55%] rounded-full bg-accent/10 blur-3xl"
+        className="absolute -top-[10%] left-[-15%] h-[55%] w-[55%] rounded-full bg-[var(--decor-cool)] opacity-10 blur-3xl"
       />
       <div
         data-gradient
-        className="absolute top-[5%] right-[-10%] h-[45%] w-[45%] rounded-full bg-success/10 blur-3xl"
+        className="absolute top-[5%] right-[-10%] h-[45%] w-[45%] rounded-full bg-[var(--decor-warm)] opacity-10 blur-3xl"
       />
       <div
         data-gradient
-        className="absolute bottom-[-15%] left-[25%] h-[50%] w-[50%] rounded-full bg-accent/5 blur-3xl"
+        className="absolute bottom-[-15%] left-[25%] h-[50%] w-[50%] rounded-full bg-[var(--decor-cool)] opacity-5 blur-3xl"
       />
     </div>
   );

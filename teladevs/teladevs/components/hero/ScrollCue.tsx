@@ -57,9 +57,13 @@ export default function ScrollCue() {
       <span className="text-[0.7rem] tracking-[0.2em] text-muted uppercase">
         {t("scrollCue")}
       </span>
+      {/* The track was --border, 1.2:1 against the page and effectively
+          invisible, so the travelling fill had nothing to travel in and
+          read as a stray tick floating under the words. --edge gives it
+          a line to move along. */}
       <span
         aria-hidden="true"
-        className="relative block h-8 w-px overflow-hidden bg-border"
+        className="relative block h-8 w-px overflow-hidden bg-edge"
       >
         <span data-cue-fill className="absolute inset-x-0 h-1/2 bg-foreground" />
       </span>

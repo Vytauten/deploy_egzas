@@ -1,52 +1,72 @@
-// Decorative visual anchor: soft gradient shapes drifting over a dot grid,
-// with an abstract browser frame. Purely presentational (aria-hidden);
-// entrance + ambient motion is driven by HeroAnimator via [data-float].
+// Three sheets of glass stacked in depth over a two-temperature light
+// field. Decorative only (aria-hidden); the entrance and the ambient
+// drift are driven by HeroAnimator through [data-float].
+//
+// Abstract on purpose, and abstract in a particular way. What stood here
+// before drew a browser window with grey bars inside it, which read as a
+// page that had not finished loading — the worst thing a hero can say to
+// someone deciding whether this developer ships working sites. Nothing
+// here resembles content, so there is nothing left to mistake it for.
+//
+// The depth is real rather than drawn: the sheets differ in scale, angle
+// and elevation, each frosting the light behind it, so the stack reads
+// front-to-back instead of as flat shapes overlapping.
 export default function HeroVisual() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-border bg-surface"
+      className="relative mx-auto aspect-square w-full max-w-md"
     >
-      <svg className="absolute inset-0 size-full text-border">
-        <pattern
-          id="hero-dots"
-          width="24"
-          height="24"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="1.5" cy="1.5" r="1.5" fill="currentColor" />
-        </pattern>
-        <rect width="100%" height="100%" fill="url(#hero-dots)" />
-      </svg>
+      {/* The light the glass has to work with. Blurred far past its own
+          edges so the sheets refract something continuous rather than a
+          visible blob with a boundary.
 
+          Masked rather than clipped. overflow-hidden cut the glow off at
+          the container and left a soft-cornered rectangle hanging in the
+          page — a panel nobody drew. A radial mask fades it to nothing
+          instead, so the light has no edge at all. */}
       <div
-        data-float
-        className="absolute -left-10 top-6 size-44 rounded-full bg-accent/25 blur-3xl"
-      />
-      <div
-        data-float
-        className="absolute -right-8 top-1/3 size-52 rounded-full bg-success/15 blur-3xl"
-      />
-      <div
-        data-float
-        className="absolute bottom-2 left-14 size-40 rounded-full bg-accent/15 blur-3xl"
-      />
-
-      <div
-        data-float
-        className="absolute inset-x-8 top-[30%] rounded-xl border border-border bg-background/70 p-4 shadow-sm backdrop-blur sm:inset-x-12"
+        className="absolute inset-0"
+        style={{
+          maskImage: "radial-gradient(closest-side, #000 58%, transparent)",
+          WebkitMaskImage:
+            "radial-gradient(closest-side, #000 58%, transparent)",
+        }}
       >
-        <div className="flex gap-1.5">
-          <span className="size-2 rounded-full bg-border" />
-          <span className="size-2 rounded-full bg-border" />
-          <span className="size-2 rounded-full bg-border" />
-        </div>
-        <div className="mt-4 space-y-2">
-          <div className="h-2.5 w-3/4 rounded bg-border" />
-          <div className="h-2.5 w-1/2 rounded bg-border" />
-          <div className="h-2.5 w-2/3 rounded bg-border" />
-        </div>
+        <div
+          data-float
+          className="absolute -left-[12%] top-[2%] size-3/5 rounded-full bg-[var(--decor-cool)] opacity-45 blur-3xl"
+        />
+        <div
+          data-float
+          className="absolute -right-[8%] top-[38%] size-1/2 rounded-full bg-[var(--decor-warm)] opacity-30 blur-3xl"
+        />
+        <div
+          data-float
+          className="absolute bottom-[2%] left-[22%] size-1/2 rounded-full bg-[var(--decor-cool)] opacity-25 blur-3xl"
+        />
       </div>
+
+      {/* Back sheet: largest, flattest, furthest from the light. */}
+      <div
+        data-float
+        className="sheet absolute inset-[14%] rounded-[1.75rem] opacity-70"
+        style={{ transform: "rotate(-9deg) scale(1.02)" }}
+      />
+
+      {/* Middle sheet. */}
+      <div
+        data-float
+        className="sheet absolute inset-[17%] rounded-[1.6rem] opacity-85"
+        style={{ transform: "rotate(-3.5deg)" }}
+      />
+
+      {/* Front sheet: the one the highlight is for. */}
+      <div
+        data-float
+        className="sheet absolute inset-[20%] rounded-[1.5rem]"
+        style={{ transform: "rotate(2.5deg)" }}
+      />
     </div>
   );
 }

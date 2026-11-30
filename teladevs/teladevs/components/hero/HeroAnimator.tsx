@@ -36,10 +36,6 @@ export default function HeroAnimator({
           container.current,
         );
 
-        // Initial states are set here (pre-paint), not via CSS classes,
-        // so crawlers and no-JS users always see the full content.
-        gsap.set(rest, { autoAlpha: 0, y: 24 });
-
         // autoSplit re-splits on font load/resize; the timeline returned
         // from onSplit is reverted and rebuilt automatically each time.
         SplitText.create(headline, {
@@ -47,6 +43,20 @@ export default function HeroAnimator({
           aria: "auto",
           autoSplit: true,
           onSplit: (self) => {
+            // Hiding the subline, chips and buttons happens HERE, inside
+            // onSplit, and the placement is the whole point. Run before
+            // the split, as it was, and a SplitText throw — a font edge
+            // case, a locale remount landing badly — leaves all of them
+            // at autoAlpha 0 with nothing left to restore them. The page
+            // keeps a plausible headline and silently loses both calls to
+            // action, so it does not look broken to anyone. Inside, a
+            // throw means they were never hidden and the server-rendered
+            // content simply stands.
+            //
+            // Set here rather than in CSS so crawlers and no-JS visitors
+            // always get the full content.
+            gsap.set(rest, { autoAlpha: 0, y: 24 });
+
             const tl = gsap.timeline({ defaults: { ease: eases.out.gsap } });
 
             tl.from(self.chars, {
@@ -62,7 +72,14 @@ export default function HeroAnimator({
                 duration: durations.base,
                 stagger: staggers.items,
               },
-              "-=0.35",
+              // An absolute position, not an offset from the headline's
+              // end. The two languages differ in length, so an offset
+              // made the buttons arrive at a different time in Lithuanian
+              // than in English; this starts them at 0.3s in both. They
+              // used to wait on the full char stagger and appear around
+              // 1.3s, by which point a visitor on mobile data has already
+              // decided whether the page is empty.
+              0.3,
             );
 
             return tl;
