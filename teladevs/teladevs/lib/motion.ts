@@ -16,6 +16,11 @@ export const eases = {
   ambient: { gsap: "sine.inOut", fm: [0.445, 0.05, 0.55, 0.95] as Bezier },
 } as const;
 
+// The light/dark crossfade, in milliseconds rather than seconds: its
+// consumers are a CSS transition and the timer that switches it back off,
+// not GSAP. Keep in step with --theme-fade in globals.css.
+export const themeFadeMs = 500;
+
 export const staggers = {
   chars: 0.02,
   items: 0.08,

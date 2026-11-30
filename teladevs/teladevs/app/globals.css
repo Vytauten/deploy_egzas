@@ -41,6 +41,41 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Switching theme is the one colour change on the site that should be
+   gradual rather than instant, so the whole page crossfades between the
+   two palettes instead of snapping.
+
+   Every element needs its own transition, because each one reads the
+   palette through a variable and computes its own colour from it — a
+   transition on <body> alone would fade the page background while every
+   surface, border and letter on top of it jumped. Hence the universal
+   selector, which is affordable here only because it is switched on for
+   the half-second the switch takes and off again afterwards.
+
+   Left on permanently it would drag every hover out to the same slow
+   beat, and the first paint would fade up from nothing. The attribute is
+   set by startThemeFade() in lib/theme-fade.ts, which also removes it. */
+:root {
+  --theme-fade: 500ms; /* keep in step with themeFadeMs in lib/motion.ts */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme-fading],
+  html[data-theme-fading] *,
+  html[data-theme-fading] *::before,
+  html[data-theme-fading] *::after {
+    transition:
+      background-color var(--theme-fade) ease-out,
+      border-color var(--theme-fade) ease-out,
+      color var(--theme-fade) ease-out,
+      fill var(--theme-fade) ease-out,
+      stroke var(--theme-fade) ease-out,
+      box-shadow var(--theme-fade) ease-out,
+      text-decoration-color var(--theme-fade) ease-out,
+      outline-color var(--theme-fade) ease-out;
+  }
+}
+
 /* Browser surfaces ship with defaults that belong to no design system. */
 ::selection {
   background: color-mix(in oklab, var(--accent) 25%, transparent);

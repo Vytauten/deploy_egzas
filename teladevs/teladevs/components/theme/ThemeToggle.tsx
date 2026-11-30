@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { durations, eases } from "@/lib/motion";
+import { startThemeFade } from "@/lib/theme-fade";
 
 function SunIcon() {
   return (
@@ -68,7 +69,12 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={() => {
+        // Arm the crossfade before the class changes, so the new palette
+        // is interpolated to rather than applied outright.
+        startThemeFade();
+        setTheme(isDark ? "light" : "dark");
+      }}
       aria-label={t("themeToggle")}
       className="inline-flex size-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
