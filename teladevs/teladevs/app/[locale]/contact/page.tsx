@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/metadata";
 import ContactChannels from "@/components/contact/ContactChannels";
+import PanTransition from "@/components/motion/PanTransition";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -29,17 +30,19 @@ export default async function ContactPage({ params }: Props) {
   const t = await getTranslations("contact");
 
   return (
-    <main className="flex-1 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-          {t("heading")}
-        </h1>
-        <p className="mt-5 max-w-prose text-lg leading-relaxed text-muted">
-          {t("subhead")}
-        </p>
+    <PanTransition>
+      <main className="flex-1 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
+        <div className="mx-auto max-w-3xl">
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+            {t("heading")}
+          </h1>
+          <p className="mt-5 max-w-prose text-lg leading-relaxed text-muted">
+            {t("subhead")}
+          </p>
 
-        <ContactChannels />
-      </div>
-    </main>
+          <ContactChannels />
+        </div>
+      </main>
+    </PanTransition>
   );
 }

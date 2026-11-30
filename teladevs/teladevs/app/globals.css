@@ -57,11 +57,11 @@ html {
 /* Route pans from the home page                                          */
 /* ---------------------------------------------------------------------- */
 
-/* The pages sit side by side on one wide canvas: /projects to the left of
-   home, /about to the right. A tagged link pans the camera that way — one
-   page leaves while the next arrives from the opposite edge, at the same
-   speed and with no fade, so the two snapshots read as one surface sliding
-   past rather than two pages swapping.
+/* The pages sit around home on one canvas: /projects to its left, /about
+   to its right, /contact above it. A tagged link pans the camera that way
+   — one page leaves while the next arrives from the opposite edge, at the
+   same speed and with no fade, so the two snapshots read as one surface
+   sliding past rather than two pages swapping.
 
    Which link pans which way is set in the markup, by the transition type
    it carries. Nothing here needs changing to re-point a link. */
@@ -96,6 +96,18 @@ html {
   }
 }
 
+@keyframes pan-exit-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes pan-enter-from-top {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
 @keyframes pan-fade-out {
   to {
     opacity: 0;
@@ -122,6 +134,16 @@ html {
     animation: var(--pan-duration) var(--pan-ease) both pan-enter-from-right;
   }
 
+  /* Upward: /contact is the page above, so home leaves downward and
+     /contact arrives from the top, sliding in under the pinned header. */
+  ::view-transition-old(.pan-up) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-exit-down;
+  }
+
+  ::view-transition-new(.pan-up) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-enter-from-top;
+  }
+
   /* Rebuilds the paint order the named layers lose by being lifted out of
      the page snapshot: base surface (root) < gradient < page < header. */
   ::view-transition-group(hero-gradient) {
@@ -129,7 +151,8 @@ html {
   }
 
   ::view-transition-group(.pan-left),
-  ::view-transition-group(.pan-right) {
+  ::view-transition-group(.pan-right),
+  ::view-transition-group(.pan-up) {
     z-index: 2;
   }
 
@@ -147,7 +170,8 @@ html {
      The two selectors are separate because listing both types in one
      :active-view-transition-type() would require both to be active. */
   :root:active-view-transition-type(pan-left)::view-transition-old(hero-gradient),
-  :root:active-view-transition-type(pan-right)::view-transition-old(hero-gradient) {
+  :root:active-view-transition-type(pan-right)::view-transition-old(hero-gradient),
+  :root:active-view-transition-type(pan-up)::view-transition-old(hero-gradient) {
     animation: var(--pan-duration) var(--pan-ease) both pan-fade-out;
     opacity: 1;
   }

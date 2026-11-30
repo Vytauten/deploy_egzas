@@ -4,21 +4,24 @@ import { ViewTransition } from "react";
 // with. Both sides of a pan read the type: home exits, the target enters.
 export const PAN_LEFT = "pan-left";
 export const PAN_RIGHT = "pan-right";
+export const PAN_UP = "pan-up";
 
-// Every panning page answers to both types, because home is the hinge: it
-// exits leftward to /projects and rightward to /about. The type comes from
-// the link, so the page needs no say in which direction it travels.
+// Every panning page answers to every type, because home is the hinge: it
+// exits leftward to /projects, rightward to /about and upward to /contact.
+// The type comes from the link, so the page needs no say in which direction
+// it travels.
 const PAN_TYPES = {
   [PAN_LEFT]: PAN_LEFT,
   [PAN_RIGHT]: PAN_RIGHT,
+  [PAN_UP]: PAN_UP,
   default: "none",
 };
 
-// The pages sit side by side on one wide canvas: /projects to the left of
-// home, /about to the right. Clicking through pans the camera that way —
-// one page slides out while the next slides in from the opposite edge, at
-// the same speed, so the two read as one surface moving rather than two
-// pages swapping.
+// The pages sit around home on one canvas: /projects to its left, /about
+// to its right, /contact above it. Clicking through pans the camera that
+// way — one page slides out while the next slides in from the opposite
+// edge, at the same speed, so the two read as one surface moving rather
+// than two pages swapping.
 //
 // This has to live inside each page, never in the layout. A wrapper in the
 // layout never unmounts, so React would treat the navigation as an update

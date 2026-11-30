@@ -4,6 +4,7 @@ import HeroAnimator from "@/components/hero/HeroAnimator";
 import HeroHeadline from "@/components/hero/HeroHeadline";
 import HeroVisual from "@/components/hero/HeroVisual";
 import ScrollCue from "@/components/hero/ScrollCue";
+import { PAN_LEFT, PAN_UP } from "@/components/motion/PanTransition";
 
 export default async function Hero() {
   const locale = await getLocale();
@@ -58,12 +59,14 @@ export default async function Hero() {
           <div data-hero="ctas" className="flex flex-wrap gap-3">
             <Link
               href="/projects"
+              transitionTypes={[PAN_LEFT]}
               className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {tCta("viewWork")}
             </Link>
             <Link
               href="/contact"
+              transitionTypes={[PAN_UP]}
               className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {tCta("getInTouch")}
