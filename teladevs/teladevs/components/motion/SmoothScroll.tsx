@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { smoothScroll } from "@/lib/motion";
+import { registerLenis } from "@/lib/lenis";
 import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,6 +33,8 @@ export default function SmoothScroll() {
       touchMultiplier: smoothScroll.touchMultiplier,
     });
     lenisRef.current = lenis;
+    // Lets the header's logo send the page back to the top.
+    registerLenis(lenis);
 
     const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);
@@ -48,6 +51,7 @@ export default function SmoothScroll() {
       gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();
       lenisRef.current = null;
+      registerLenis(null);
     };
   }, []);
 

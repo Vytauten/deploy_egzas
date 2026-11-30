@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { panTypesBetween } from "@/components/motion/PanTransition";
+import { scrollToTop } from "@/lib/lenis";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
 import MobileMenu from "@/components/layout/MobileMenu";
 import ThemeToggle from "@/components/theme/ThemeToggle";
@@ -44,6 +45,23 @@ export default function Nav() {
         <Link
           href="/"
           transitionTypes={panTypesBetween(pathname, "/")}
+          onClick={(event) => {
+            // Already home, so there is nowhere to pan to. The logo still
+            // means "take me back to the start", which here is the top of
+            // the page. Modified clicks are left alone so the link can
+            // still be opened in a new tab.
+            if (pathname !== "/") return;
+            if (
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            ) {
+              return;
+            }
+            event.preventDefault();
+            scrollToTop();
+          }}
           className="font-mono text-lg font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           teladevs

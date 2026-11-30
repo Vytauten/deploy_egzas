@@ -25,20 +25,6 @@ export default async function Hero() {
         className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1fr_minmax(0,26rem)] lg:gap-16"
       >
         <div className="flex flex-col items-start gap-6">
-          <div
-            data-hero="eyebrow"
-            className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-foreground">
-              <span
-                className="size-2 shrink-0 rounded-full bg-success"
-                aria-hidden="true"
-              />
-              {tHero("availability")}
-            </span>
-            <span>{tHero("location")}</span>
-          </div>
-
           <HeroHeadline text={tHero("headline")} />
 
           <p data-hero="subline" className="max-w-2xl text-lg text-muted">
