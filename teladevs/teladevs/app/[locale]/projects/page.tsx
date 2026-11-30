@@ -6,7 +6,8 @@ import { localeAlternates } from "@/lib/metadata";
 import { projects } from "@/data/projects";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ScrollReveal from "@/components/motion/ScrollReveal";
-import PanTransition from "@/components/motion/PanTransition";
+import PanTransition, { PAN_RIGHT } from "@/components/motion/PanTransition";
+import BackHomeLink from "@/components/layout/BackHomeLink";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -59,6 +60,14 @@ export default async function ProjectsPage({ params }: Props) {
               </li>
             ))}
           </ul>
+
+          {/* Deliberately not [data-reveal]: the reveal only settles once
+              an element's top passes 65% of the viewport, and the last
+              element on a page never scrolls that high, so it would sit
+              here half-faded. */}
+          <div className="mt-16 border-t border-border pt-10">
+            <BackHomeLink direction={PAN_RIGHT} />
+          </div>
         </ScrollReveal>
       </main>
     </PanTransition>

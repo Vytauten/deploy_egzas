@@ -70,8 +70,17 @@ html {
   --pan-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
-/* 100% is the snapshot's own width, i.e. the viewport, so these stay right
-   whether or not a scrollbar is taking space. */
+/* The axes use different units, which is not an oversight.
+   A snapshot is the size of the element it was taken from, and <main> is
+   as tall as the whole page — 4000px on home. Sideways that is harmless:
+   <main> is exactly as wide as the viewport, so 100% is both the right
+   distance and scrollbar-safe in a way 100vw would not be. Vertically
+   100% would be the page height, thousands of pixels, so the travel has
+   to be named in viewport units instead — and lvh is the one that fits,
+   because the box these pseudo-elements live in is sized to the large
+   viewport, so lvh tracks it even on a phone whose toolbar collapses
+   mid-scroll. Only the arriving page travels vertically; see the comment
+   on the .pan-up / .pan-down rules below for why. */
 @keyframes pan-exit-right {
   to {
     transform: translateX(100%);
@@ -96,20 +105,26 @@ html {
   }
 }
 
-@keyframes pan-exit-down {
-  to {
-    transform: translateY(100%);
+@keyframes pan-enter-from-top {
+  from {
+    transform: translateY(-100lvh);
   }
 }
 
-@keyframes pan-enter-from-top {
+@keyframes pan-enter-from-bottom {
   from {
-    transform: translateY(-100%);
+    transform: translateY(100lvh);
   }
 }
 
 @keyframes pan-fade-out {
   to {
+    opacity: 0;
+  }
+}
+
+@keyframes pan-fade-in {
+  from {
     opacity: 0;
   }
 }
@@ -134,14 +149,41 @@ html {
     animation: var(--pan-duration) var(--pan-ease) both pan-enter-from-right;
   }
 
-  /* Upward: /contact is the page above, so home leaves downward and
-     /contact arrives from the top, sliding in under the pinned header. */
-  ::view-transition-old(.pan-up) {
-    animation: var(--pan-duration) var(--pan-ease) both pan-exit-down;
+  /* Vertical travel cannot mirror horizontal, and this is why.
+     A snapshot is the size of the element it was taken from, and <main> is
+     as tall as the whole page. Sideways that costs nothing: <main> is
+     exactly viewport-wide, so a page moved by 100% leaves the screen
+     entirely. Downward it breaks: a page moved by one viewport still has
+     hundreds or thousands of pixels on screen, and what slides into view
+     is whatever the reader had already scrolled past — the top of a page
+     they were at the bottom of.
+
+     So vertically the departing page does not move at all. It holds its
+     position and clears, and only the arriving page travels, sliding in
+     over it from the edge it would have come from. The direction still
+     reads, and nothing can drift in that was never meant to be seen. */
+  ::view-transition-old(.pan-up),
+  ::view-transition-old(.pan-down) {
+    animation: none;
+  }
+
+  /* A page snapshot is transparent wherever the page had no content, so
+     an arriving page would let the one underneath read straight through
+     it. Painting the surface colour onto the snapshot makes it a solid
+     sheet, which is what lets the page below simply stay where it is. */
+  ::view-transition-new(.pan-up),
+  ::view-transition-new(.pan-down) {
+    background-color: var(--background);
   }
 
   ::view-transition-new(.pan-up) {
     animation: var(--pan-duration) var(--pan-ease) both pan-enter-from-top;
+  }
+
+  /* The way back from /contact: home arrives from the bottom, the edge it
+     sits on, so the return still reads as the outbound trip reversed. */
+  ::view-transition-new(.pan-down) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-enter-from-bottom;
   }
 
   /* Rebuilds the paint order the named layers lose by being lifted out of
@@ -152,7 +194,8 @@ html {
 
   ::view-transition-group(.pan-left),
   ::view-transition-group(.pan-right),
-  ::view-transition-group(.pan-up) {
+  ::view-transition-group(.pan-up),
+  ::view-transition-group(.pan-down) {
     z-index: 2;
   }
 
@@ -171,9 +214,37 @@ html {
      :active-view-transition-type() would require both to be active. */
   :root:active-view-transition-type(pan-left)::view-transition-old(hero-gradient),
   :root:active-view-transition-type(pan-right)::view-transition-old(hero-gradient),
-  :root:active-view-transition-type(pan-up)::view-transition-old(hero-gradient) {
+  :root:active-view-transition-type(pan-up)::view-transition-old(hero-gradient),
+  :root:active-view-transition-type(pan-down)::view-transition-old(hero-gradient) {
     animation: var(--pan-duration) var(--pan-ease) both pan-fade-out;
     opacity: 1;
+  }
+
+  /* The wash belongs to home alone, so on a trip back it is the entering
+     layer rather than the leaving one. Held still by default for the same
+     reason the leaving layer is dropped: an untagged link home should swap
+     instantly, not fade. */
+  ::view-transition-new(hero-gradient) {
+    animation: none;
+  }
+
+  /* On a pan it fades in over the beat home arrives on, mirroring the fade
+     out above. Listing every type is safe: only one side of the wash is
+     ever present in a given transition, so each rule bites only on the
+     trips where the wash is actually the one entering. */
+  /* Coming home vertically, the arriving sheet is opaque and sits over the
+     wash, which would otherwise stay hidden and then snap in at the end.
+     Lifting it above the pages lets it fade in across the whole move and
+     land at full strength exactly as the page settles. */
+  :root:active-view-transition-type(pan-down)::view-transition-group(hero-gradient) {
+    z-index: 3;
+  }
+
+  :root:active-view-transition-type(pan-left)::view-transition-new(hero-gradient),
+  :root:active-view-transition-type(pan-right)::view-transition-new(hero-gradient),
+  :root:active-view-transition-type(pan-up)::view-transition-new(hero-gradient),
+  :root:active-view-transition-type(pan-down)::view-transition-new(hero-gradient) {
+    animation: var(--pan-duration) var(--pan-ease) both pan-fade-in;
   }
 
   /* Both base snapshots are the same colour, so crossfading them only adds

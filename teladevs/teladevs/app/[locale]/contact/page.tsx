@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/metadata";
 import ContactChannels from "@/components/contact/ContactChannels";
-import PanTransition from "@/components/motion/PanTransition";
+import PanTransition, { PAN_DOWN } from "@/components/motion/PanTransition";
+import BackHomeLink from "@/components/layout/BackHomeLink";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -41,6 +42,10 @@ export default async function ContactPage({ params }: Props) {
           </p>
 
           <ContactChannels />
+
+          <div className="mt-16 border-t border-border pt-10">
+            <BackHomeLink direction={PAN_DOWN} />
+          </div>
         </div>
       </main>
     </PanTransition>

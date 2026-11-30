@@ -1,19 +1,23 @@
 import { ViewTransition } from "react";
 
-// The transition types the home page's section links tag their navigation
-// with. Both sides of a pan read the type: home exits, the target enters.
+// The transition types a panning link tags its navigation with. Both
+// sides of a pan read the type: one page exits, the other enters.
 export const PAN_LEFT = "pan-left";
 export const PAN_RIGHT = "pan-right";
 export const PAN_UP = "pan-up";
+export const PAN_DOWN = "pan-down";
 
 // Every panning page answers to every type, because home is the hinge: it
-// exits leftward to /projects, rightward to /about and upward to /contact.
-// The type comes from the link, so the page needs no say in which direction
-// it travels.
+// exits leftward to /projects, rightward to /about and upward to /contact,
+// and each of those pages travels the opposite way to come back. The type
+// comes from the link, so the page needs no say in which direction it
+// travels — which is what lets the return trips reuse the outbound types:
+// /projects -> home is the same rightward pan as home -> /about.
 const PAN_TYPES = {
   [PAN_LEFT]: PAN_LEFT,
   [PAN_RIGHT]: PAN_RIGHT,
   [PAN_UP]: PAN_UP,
+  [PAN_DOWN]: PAN_DOWN,
   default: "none",
 };
 

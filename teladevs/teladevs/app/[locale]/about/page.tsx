@@ -5,7 +5,11 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/metadata";
 import ProcessStages from "@/components/about/ProcessStages";
-import PanTransition from "@/components/motion/PanTransition";
+import PanTransition, {
+  PAN_LEFT,
+  PAN_UP,
+} from "@/components/motion/PanTransition";
+import BackHomeLink from "@/components/layout/BackHomeLink";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -61,16 +65,22 @@ export default async function AboutPage({ params }: Props) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/contact"
+              transitionTypes={[PAN_UP]}
               className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {tCta("getInTouch")}
             </Link>
             <Link
               href="/projects"
+              transitionTypes={[PAN_LEFT]}
               className="rounded-full border border-border px-6 py-3 text-sm font-medium transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {tCta("viewWork")}
             </Link>
+          </div>
+
+          <div className="mt-10">
+            <BackHomeLink direction={PAN_LEFT} />
           </div>
         </section>
       </main>

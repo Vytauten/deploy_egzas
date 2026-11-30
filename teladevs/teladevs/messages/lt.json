@@ -26,10 +26,11 @@
   },
   "cta": {
     "viewWork": "Peržiūrėti darbus",
-    "getInTouch": "Susisiekti"
+    "getInTouch": "Susisiekti",
+    "backHome": "Atgal į pradžią"
   },
   "home": {
-    "allWork": "Visi darbai",
+    "allWork": "Daugiau darbų",
     "fullProcess": "Visas procesas"
   },
   "metadata": {

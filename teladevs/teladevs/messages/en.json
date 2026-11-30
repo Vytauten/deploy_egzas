@@ -26,10 +26,11 @@
   },
   "cta": {
     "viewWork": "View work",
-    "getInTouch": "Get in touch"
+    "getInTouch": "Get in touch",
+    "backHome": "Back to home"
   },
   "home": {
-    "allWork": "All work",
+    "allWork": "More work",
     "fullProcess": "The full process"
   },
   "metadata": {
