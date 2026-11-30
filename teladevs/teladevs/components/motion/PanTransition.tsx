@@ -45,3 +45,37 @@ export default function PanTransition({
     </ViewTransition>
   );
 }
+
+// Where each page sits on the canvas, in screens out from home. The links
+// on a page know their own direction because they only ever start from
+// there, but the header is on every page, so the way it travels depends on
+// both ends. Writing the layout down once lets any pair work it out.
+const PLACE: Record<string, readonly [number, number]> = {
+  "/": [0, 0],
+  "/projects": [-1, 0],
+  "/about": [1, 0],
+  "/contact": [0, 1],
+};
+
+export function panTypesBetween(
+  from: string,
+  to: string,
+): string[] | undefined {
+  // A case study is a room inside /projects, so it leaves from there.
+  const origin =
+    PLACE[from] ??
+    (from.startsWith("/projects/") ? PLACE["/projects"] : undefined);
+  const target = PLACE[to];
+  if (!origin || !target) return undefined;
+
+  const [fromX, fromY] = origin;
+  const [toX, toY] = target;
+
+  // Nothing to travel: the header's link to the page you are already on.
+  if (fromX === toX && fromY === toY) return undefined;
+
+  // Diagonals take their vertical half, which is how /about reaches
+  // /contact today — up reads as the move, the sideways part is dropped.
+  if (toY !== fromY) return [toY > fromY ? PAN_UP : PAN_DOWN];
+  return [toX < fromX ? PAN_LEFT : PAN_RIGHT];
+}

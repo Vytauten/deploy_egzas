@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
+import { panTypesBetween } from "@/components/motion/PanTransition";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
 import MobileMenu from "@/components/layout/MobileMenu";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 
 export default function Nav() {
   const t = useTranslations("nav");
+  // next-intl strips the locale, so this matches the canvas keys directly.
+  const pathname = usePathname();
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
@@ -40,6 +43,7 @@ export default function Nav() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
+          transitionTypes={panTypesBetween(pathname, "/")}
           className="font-mono text-lg font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           teladevs
@@ -50,6 +54,7 @@ export default function Nav() {
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  transitionTypes={panTypesBetween(pathname, link.href)}
                   className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {link.label}

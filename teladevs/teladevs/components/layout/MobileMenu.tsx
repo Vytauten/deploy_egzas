@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
+import { panTypesBetween } from "@/components/motion/PanTransition";
 import LocaleSwitcher from "@/components/layout/LocaleSwitcher";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import { durations, eases } from "@/lib/motion";
@@ -46,6 +47,7 @@ function CloseIcon() {
 
 export default function MobileMenu({ links }: { links: readonly MenuLink[] }) {
   const t = useTranslations("nav");
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -126,6 +128,7 @@ export default function MobileMenu({ links }: { links: readonly MenuLink[] }) {
                     <Link
                       ref={index === 0 ? firstLinkRef : undefined}
                       href={link.href}
+                      transitionTypes={panTypesBetween(pathname, link.href)}
                       onClick={() => setOpen(false)}
                       className="block rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
