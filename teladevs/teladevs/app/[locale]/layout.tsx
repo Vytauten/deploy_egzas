@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import Nav from "@/components/layout/Nav";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import LocaleSwap from "@/components/motion/LocaleSwap";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -46,6 +47,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <ThemeProvider>
             <SmoothScroll />
+            <LocaleSwap />
             <Nav />
             {children}
           </ThemeProvider>

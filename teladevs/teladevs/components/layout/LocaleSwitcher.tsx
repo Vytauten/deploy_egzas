@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { runLocaleExit } from "@/lib/locale-swap";
 
 export default function LocaleSwitcher({
   onSwitch,
@@ -15,12 +16,18 @@ export default function LocaleSwitcher({
   const router = useRouter();
 
   function switchTo(locale: Locale) {
-    if (locale !== activeLocale) {
+    if (locale === activeLocale) return;
+
+    // The copy lifts away first, and the route changes once it has gone;
+    // <LocaleSwap /> in the layout plays the new copy back in. Closing the
+    // mobile menu happens straight away, so the exit is not animating
+    // behind a panel that is still open.
+    onSwitch?.();
+    runLocaleExit(() => {
       // Same pathname, different locale — the proxy persists the
       // choice in the NEXT_LOCALE cookie.
       router.replace(pathname, { locale });
-      onSwitch?.();
-    }
+    });
   }
 
   return (

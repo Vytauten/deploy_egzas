@@ -21,6 +21,15 @@ export const eases = {
 // not GSAP. Keep in step with --theme-fade in globals.css.
 export const themeFadeMs = 500;
 
+// Switching language. The copy on screen lifts away, the locale changes,
+// and the new copy drops in behind it. `amount` spreads the stagger over
+// a fixed span rather than per element, so a page showing thirty lines
+// takes no longer to swap than one showing five.
+export const localeSwap = {
+  out: { duration: 0.22, amount: 0.16, shift: -10 },
+  in: { duration: 0.35, amount: 0.3, shift: 12 },
+} as const;
+
 export const staggers = {
   chars: 0.02,
   items: 0.08,
@@ -41,7 +50,6 @@ export const reveal = {
   exitEnd: "bottom top+=72",
   scrub: 0.6,
 } as const;
-
 
 // Lenis inertial scrolling. `lerp` is the fraction of the remaining
 // distance covered each frame: lower is heavier and glides longer.
