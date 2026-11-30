@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { runLocaleExit } from "@/lib/locale-swap";
+import { captureLocaleSwap } from "@/lib/locale-swap";
 
 export default function LocaleSwitcher({
   onSwitch,
@@ -18,16 +18,18 @@ export default function LocaleSwitcher({
   function switchTo(locale: Locale) {
     if (locale === activeLocale) return;
 
-    // The copy lifts away first, and the route changes once it has gone;
-    // <LocaleSwap /> in the layout plays the new copy back in. Closing the
-    // mobile menu happens straight away, so the exit is not animating
-    // behind a panel that is still open.
+    // The words on screen are recorded before anything moves; the new
+    // page puts them back and rewrites them in place. Closing the mobile
+    // menu comes after the snapshot, so what is recorded is what the
+    // reader was actually looking at when they clicked.
+    captureLocaleSwap();
     onSwitch?.();
-    runLocaleExit(() => {
-      // Same pathname, different locale — the proxy persists the
-      // choice in the NEXT_LOCALE cookie.
-      router.replace(pathname, { locale });
-    });
+
+    // Same pathname, different locale — the proxy persists the choice in
+    // the NEXT_LOCALE cookie. `scroll: false` leaves the reader where they
+    // were: changing language is not arriving at a new page to read from
+    // the top, and the rewrite happens around them.
+    router.replace(pathname, { locale, scroll: false });
   }
 
   return (

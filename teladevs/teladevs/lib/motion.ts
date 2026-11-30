@@ -21,13 +21,23 @@ export const eases = {
 // not GSAP. Keep in step with --theme-fade in globals.css.
 export const themeFadeMs = 500;
 
-// Switching language. The copy on screen lifts away, the locale changes,
-// and the new copy drops in behind it. `amount` spreads the stagger over
-// a fixed span rather than per element, so a page showing thirty lines
-// takes no longer to swap than one showing five.
-export const localeSwap = {
-  out: { duration: 0.22, amount: 0.16, shift: -10 },
-  in: { duration: 0.35, amount: 0.3, shift: 12 },
+// Switching language. The new page mounts carrying the new copy, the old
+// words are put back before it paints, and each line is then overwritten
+// in place, left to right, behind a block cursor: a terminal redrawing
+// itself rather than a fade.
+//
+// `speed` is characters a second within a line. `sweep` is the span the
+// whole top-to-bottom stagger is spread over, so a page of thirty lines
+// sweeps no slower than one of five. The clamps keep a long paragraph
+// from outrunning the sweep and a two-word link from flickering past.
+export const localeRewrite = {
+  // U+258C left half block, written as an escape so the file stays plain
+  // ASCII and no editor or terminal can mangle it.
+  cursor: "▌",
+  speed: 95,
+  minDuration: 0.14,
+  maxDuration: 0.4,
+  sweep: 0.45,
 } as const;
 
 export const staggers = {

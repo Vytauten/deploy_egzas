@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -57,7 +57,22 @@ export default function SmoothScroll() {
 
   // Client navigations change the route without a document load, so the
   // carried-over scroll offset has to be reset by hand.
+  //
+  // A language switch is the exception: the reader keeps their place. The
+  // pathname here is the locale-less one, so a switch leaves it unchanged
+  // and comparing against the previous value is what distinguishes the two
+  // cases — a real navigation changes it, a language switch does not.
+  //
+  // Comparing values rather than counting runs matters more than it looks.
+  // A switch remounts this component, and React's development double-invoke
+  // runs the effect twice on mount, so a "skip the first run" flag is spent
+  // by the first invocation and the second one resets the scroll anyway.
+  // An unchanged pathname is skipped however many times it arrives.
+  const lastRoute = useRef<string | null>(null);
   useEffect(() => {
+    const previous = lastRoute.current;
+    lastRoute.current = pathname;
+    if (previous === null || previous === pathname) return;
     lenisRef.current?.scrollTo(0, { immediate: true });
   }, [pathname]);
 

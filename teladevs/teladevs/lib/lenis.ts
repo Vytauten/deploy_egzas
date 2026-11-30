@@ -20,3 +20,13 @@ export function scrollToTop() {
   }
   window.scrollTo({ top: 0, behavior: "auto" });
 }
+
+// Puts Lenis where a caller says the page already is, without animating.
+// A language switch re-inserts the whole page under it: the native offset
+// is restored by hand, and this stops Lenis gliding back to the position
+// it still believes it is at. Does nothing under prefers-reduced-motion,
+// where Lenis is deliberately never started and the native scroll stands
+// on its own.
+export function syncLenisScroll(y: number) {
+  instance?.scrollTo(y, { immediate: true, force: true });
+}
