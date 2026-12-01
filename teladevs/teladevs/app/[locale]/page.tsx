@@ -3,7 +3,6 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/metadata";
-import HeroBackground from "@/components/hero/HeroBackground";
 import Hero from "@/components/hero/Hero";
 import HomeWork from "@/components/home/HomeWork";
 import HomeAbout from "@/components/home/HomeAbout";
@@ -38,9 +37,13 @@ export default async function HomePage({ params }: Props) {
   return (
     <PanTransition>
       <main className="relative flex-1">
-        {/* Mounted here, not in Hero, so the gradient backs the whole scroll
-            and only this route gets it. Other pages keep the flat surface. */}
-        <HeroBackground />
+        {/* The blurred gradient wash that used to back this page is gone.
+            Soft colour blobs behind frosted glass are the house style of
+            every template this site is trying not to resemble, and it
+            washed the whole scroll rather than just the hero. The page is
+            a flat surface now and the typography carries it.
+
+            HeroBackground.tsx stays in the repo, unreferenced. */}
         <Hero />
         <HomeWork />
         <HomeAbout />

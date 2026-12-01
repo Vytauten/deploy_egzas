@@ -2,62 +2,61 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import HeroAnimator from "@/components/hero/HeroAnimator";
 import HeroHeadline from "@/components/hero/HeroHeadline";
-import HeroVisual from "@/components/hero/HeroVisual";
 import ScrollCue from "@/components/hero/ScrollCue";
 import { PAN_LEFT, PAN_UP } from "@/components/motion/PanTransition";
 
 export default async function Hero() {
   const locale = await getLocale();
   const tHero = await getTranslations("hero");
-  const tChip = await getTranslations("chip");
   const tCta = await getTranslations("cta");
-
-  const chips = [tChip("websites"), tChip("stores"), tChip("seo")];
 
   return (
     // min-h with svh, not h-screen: 100vh on mobile Safari is the LARGE
-    // viewport, taller than what you can actually see, which sliced the
-    // bottom off the visual on a phone. svh is the small viewport, and
-    // min- lets a tall stack grow instead of being cut.
+    // viewport, taller than what you can actually see, so a fixed height
+    // cut the foot off the hero on a phone. svh is the small viewport,
+    // and min- lets a tall stack grow instead of being cut.
     //
-    // justify-center earns its place on tall monitors. The grid inside is
+    // justify-center earns its place on tall monitors: the column is
     // auto-height, so in a fixed full-height section it sat under the top
     // padding and left a quarter of the screen empty beneath it; centring
     // splits that space instead of pooling it at the bottom.
-    <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
+    <section
+      data-hero-section
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24"
+    >
       {/* key={locale} remounts the animator on language switch, so the old
           SplitText/timeline is reverted and the new string is split fresh.
           `relative` keeps the content above the absolutely positioned
           background layers. */}
       <HeroAnimator
         key={locale}
-        className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1fr_minmax(0,26rem)] lg:gap-16"
+        className="relative mx-auto w-full max-w-5xl"
       >
-        <div className="flex flex-col items-start gap-6">
+        {/* One column. The right-hand slot that used to sit here held
+            frosted glass over blurred colour — well made, and the single
+            most templated thing on the page. Nothing replaced it: the
+            headline is the design now, and it needs the width. */}
+        <div className="flex flex-col items-start gap-7 sm:gap-8">
           <HeroHeadline text={tHero("headline")} />
 
-          <p data-hero="subline" className="max-w-2xl text-lg text-muted">
+          <p
+            data-hero="subline"
+            className="max-w-[46ch] text-lg leading-relaxed text-muted sm:text-xl"
+          >
             {tHero("subline")}
           </p>
 
-          {/* These were pills: rounded-full, bordered, the exact geometry
-              of the buttons below them. Five lookalike shapes in one
-              column, two of them clickable, and a visitor could not tell
-              which without trying — people did try. They say what is
-              sold, so they stay; they just stop dressing as controls. */}
-          <ul
-            data-hero="chips"
-            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted"
+          {/* The invitation sits above the button it leads into, so the
+              risk is gone before the click rather than explained after
+              it. Not muted: this is the sentence that answers "what
+              happens if I call", which is the question that decides
+              whether anyone does. */}
+          <p
+            data-hero="firstStep"
+            className="max-w-[46ch] text-base leading-relaxed"
           >
-            {chips.map((chip, i) => (
-              <li key={chip} className="flex items-center gap-3">
-                {i > 0 && (
-                  <span aria-hidden="true" className="h-3 w-px bg-edge" />
-                )}
-                {chip}
-              </li>
-            ))}
-          </ul>
+            {tHero("firstStep")}
+          </p>
 
           {/* Contact leads now. The filled, highest-contrast button used
               to be "view work" — the page's loudest signal pointed at
@@ -89,10 +88,6 @@ export default async function Hero() {
             {tHero("stats", { projects: 0, years: 0 })}
           </p>
           */}
-        </div>
-
-        <div data-hero="visual">
-          <HeroVisual />
         </div>
       </HeroAnimator>
 

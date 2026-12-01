@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { useTranslations } from "next-intl";
 import { durations, eases } from "@/lib/motion";
 
 gsap.registerPlugin(useGSAP);
@@ -11,9 +10,14 @@ gsap.registerPlugin(useGSAP);
 // A quiet cue that the page continues below the full-height hero. It
 // arrives after the hero timeline has finished, so it never competes
 // with the headline. Under prefers-reduced-motion it is simply present.
+//
+// It used to read "Slinkite žemyn" while carrying pointer-events-none:
+// it told you to scroll and then refused to be touched. The words are
+// gone and the moving hairline stays, so the cue now suggests rather
+// than instructs — and with no text left it is purely decorative, hence
+// aria-hidden on the whole thing.
 export default function ScrollCue() {
   const container = useRef<HTMLDivElement>(null);
-  const t = useTranslations("hero");
 
   useGSAP(
     () => {
@@ -52,11 +56,10 @@ export default function ScrollCue() {
   return (
     <div
       ref={container}
-      className="pointer-events-none absolute inset-x-0 bottom-8 hidden flex-col items-center gap-3 lg:flex"
+      data-scroll-cue
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-3"
     >
-      <span className="text-[0.7rem] tracking-[0.2em] text-muted uppercase">
-        {t("scrollCue")}
-      </span>
       {/* The track was --border, 1.2:1 against the page and effectively
           invisible, so the travelling fill had nothing to travel in and
           read as a stray tick floating under the words. --edge gives it

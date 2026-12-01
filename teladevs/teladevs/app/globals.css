@@ -53,6 +53,7 @@
   --color-success: var(--success);
   --color-edge: var(--edge);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-syne);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -407,5 +408,35 @@ html {
   ::view-transition-new(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
+  }
+}
+
+/* Short viewports — a 1024x600 laptop, a phone turned landscape, a browser
+   window dragged to half the screen — pushed the hero's buttons a few
+   pixels under the fold once the headline became display-sized. The page
+   then opens on a claim with no way to act on it.
+
+   Written here rather than as a Tailwind height variant because it has to
+   beat sm:pt-36 and lg:text-8xl reliably, and variant ordering is not
+   something to gamble a layout on.
+
+   Nothing is hidden or removed: the padding tightens and the headline
+   steps down just enough to fit. vh in the clamp means the headline keeps
+   scaling with the height it actually has. */
+@media (max-height: 700px) {
+  [data-hero-section] {
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  [data-hero-headline] {
+    font-size: clamp(2.25rem, 7.5vh, 3.75rem);
+  }
+
+  /* With the padding tightened, the cue's fixed offset from the bottom
+     lands it on top of the buttons on a small landscape phone. The cue
+     is a hint; the buttons are the point. It goes. */
+  [data-scroll-cue] {
+    display: none;
   }
 }

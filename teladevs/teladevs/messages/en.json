@@ -12,8 +12,9 @@
     "menuClose": "Close menu"
   },
   "hero": {
-    "headline": "I help your business grow in the digital space",
-    "subline": "I build fast, modern websites and online stores — from design to launch, with SEO built in.",
+    "headline": "I build. I launch. I maintain.",
+    "subline": "Websites and online stores for Lithuanian business. You deal directly with the person who builds them.",
+    "firstStep": "Let's talk about what you need — I'll find the best solution at the right price.",
     "stats": "{projects}+ projects delivered · {years} yrs experience",
     "scrollCue": "Scroll down"
   },

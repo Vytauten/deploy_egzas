@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Syne } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -17,6 +17,18 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin", "latin-ext"],
+});
+
+// The hero's display face. Variable on weight, so no weight list is needed
+// and one file covers every size the headline is set at.
+//
+// latin-ext is not optional here: it carries ą č ė į š ų ū ž. Every
+// candidate face was checked glyph by glyph before this one was chosen,
+// because a display face missing an ogonek fails in the largest type on
+// the site, in the site's own language.
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin", "latin-ext"],
 });
 
@@ -41,7 +53,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>

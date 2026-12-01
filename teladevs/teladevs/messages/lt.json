@@ -12,8 +12,9 @@
     "menuClose": "Uždaryti meniu"
   },
   "hero": {
-    "headline": "Padedu Jūsų verslui augti skaitmeninėje erdvėje",
-    "subline": "Kuriu greitas, modernias svetaines ir el. parduotuves — nuo dizaino iki paleidimo, su SEO pagrindu.",
+    "headline": "Kuriu. Paleidžiu. Palaikau.",
+    "subline": "Svetainės ir el. parduotuvės Lietuvos verslui. Dirbate tiesiogiai su tuo, kuris jas kuria.",
+    "firstStep": "Pasikalbėkime apie Jūsų poreikius — parinksiu geriausią sprendimą optimaliausia kaina.",
     "stats": "{projects}+ įgyvendintų projektų · {years} m. patirtis",
     "scrollCue": "Slinkite žemyn"
   },

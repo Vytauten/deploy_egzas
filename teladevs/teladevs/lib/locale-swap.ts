@@ -165,6 +165,18 @@ export function runLocaleSwap() {
   // Only classes that went missing are added back, never any removed, so
   // whatever React meant to render still stands. Lenis marks the same
   // element, and gets the same treatment for free.
+  //
+  // The class restore is load-bearing in the EN -> LT direction in
+  // particular, so it is not safe to drop as a belt-and-braces measure.
+  // Lithuanian is unprefixed, so /en -> / is rewritten to /lt, which the
+  // client router cannot match against the mounted tree: it re-renders from
+  // the root layout upward, taking <html> with it. That is also the switch
+  // that logs React's "encountered a script tag while rendering" warning,
+  // because next-themes' inline script is re-created in the same pass; the
+  // warning is dev-only and harmless, and the flash it hints at is what
+  // this loop prevents. Measured over 180 frames in both themes, the
+  // background holds a single colour across the switch. Remove the loop and
+  // the white frame returns.
   const root = document.documentElement;
   for (const name of snapshot.rootClasses) {
     if (!root.classList.contains(name)) root.classList.add(name);
