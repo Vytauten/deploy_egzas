@@ -13,7 +13,7 @@
   },
   "footer": {
     "navLabel": "Poraštės navigacija",
-    "rights": "© {year} teladevs",
+    "rights": "© {year} teladev",
     "photography": "Fotografija — vlphotography.lt"
   },
   "hero": {
@@ -38,12 +38,12 @@
     "fullProcess": "Visas procesas"
   },
   "metadata": {
-    "title": "teladevs — svetainių kūrėjas Lietuvoje",
+    "title": "teladev — svetainių kūrėjas Lietuvoje",
     "description": "Kuriu greitas, modernias svetaines ir el. parduotuves — nuo dizaino iki paleidimo, su SEO pagrindu."
   },
   "projects": {
     "meta": {
-      "title": "Darbai — teladevs",
+      "title": "Darbai — teladev",
       "description": "Šešios su WordPress sukurtos svetainės: penkios Lietuvos verslams ir viena mano paties fotografijos portfolio."
     },
     "heading": "Darbai",
@@ -92,7 +92,7 @@
     "ctaBody": "Parašykite arba paskambinkite — atsiliepiu aš, tas pats žmogus, kuris kurs jūsų svetainę.",
     "items": {
       "kristupo-festivalis": {
-        "metaTitle": "Kristupo festivalis — teladevs",
+        "metaTitle": "Kristupo festivalis — teladev",
         "metaDescription": "Kristupo festivalio svetainė: programa, informacija lankytojams ir puslapis rėmėjams.",
         "client": "Kristupo festivalis, VšĮ",
         "role": "Programuotojas",
@@ -107,7 +107,7 @@
   },
   "about": {
     "meta": {
-      "title": "Kaip vyksta darbas — teladevs",
+      "title": "Kaip vyksta darbas — teladev",
       "description": "Penki etapai nuo pirmo pokalbio iki pagalbos po paleidimo. Už visą projektą atsakau aš."
     },
     "heading": "Kaip vyksta darbas",
@@ -141,7 +141,7 @@
   },
   "contact": {
     "meta": {
-      "title": "Kontaktai — teladevs",
+      "title": "Kontaktai — teladev",
       "description": "Telefonas, el. paštas ir adresas. Atsiliepiu aš — tas pats žmogus, kuris kurs jūsų svetainę."
     },
     "heading": "Susisiekime",

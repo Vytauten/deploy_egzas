@@ -19,7 +19,7 @@ THESIS: /about earns trust by showing how a project actually runs, stage by stag
 
 OWN-WORLD: The incumbent system unchanged. Near-white and near-black token grounds, Geist sans with the mono wordmark, generous whitespace, tracking-tight display headings, muted secondary text, hairline rules instead of cards, large radii reserved for imagery. No new tokens, no card scaffold.
 
-STORY: The visitor understands the five stages of working with teladevs, believes one named person carries all five, and leaves knowing exactly who they call after launch. They act by phoning or emailing directly.
+STORY: The visitor understands the five stages of working with teladev, believes one named person carries all five, and leaves knowing exactly who they call after launch. They act by phoning or emailing directly.
 
 FIRST VIEWPORT: Display-scale heading stating the promise of the process, a single-line subhead beneath it, and the first stage already crossing the fold so the sequence announces itself as a sequence. A quiet text link to contact sits in the viewport; the committing call to action waits at the page close, which the page has to earn.
 

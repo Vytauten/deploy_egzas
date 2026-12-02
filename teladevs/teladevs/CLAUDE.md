@@ -6,7 +6,7 @@ Project context for Claude Code. Read this at the start of every session before 
 
 ## Overview
 
-Site for **teladevs** — one web developer in Lithuania, working with local businesses. It replaces an existing WordPress site. Its jobs, in order:
+Site for **teladev** — one web developer in Lithuania, working with local businesses. It replaces an existing WordPress site. Its jobs, in order:
 
 1. Showcase client work as polished case studies
 2. Attract client work (clear contact + services path)
@@ -19,7 +19,7 @@ There is a companion photography portfolio at `vlphotography.lt` (separate proje
 
 > Fill in before launch: your display name, tagline, contact email/links, and the final list of projects to feature.
 
-- Display name: Teladevs
+- Display name: teladev (lowercase wordmark; the domains and mailbox keep the older `teladevs` spelling)
 - Tagline: padėsime Jūsų verslui vystytis skaitmeninėje erdveje
 - contact email/links: phone - +370 620 31 139, email: info@teladevs.com, adress: Karmelitų g. 3, LT-01306 Vilnius.
 - List of projects to be featured: 1: https://kristupofestivalis.lt 2: https://www.pokeliones.lt 3: https://vlphotography.lt 4: https://naudotikonteineriai.lt 5: https://monnaleona.lt 6: https://www.ntsvara.lt

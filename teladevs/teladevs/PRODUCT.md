@@ -31,7 +31,7 @@ Success is enquiries from Lithuanian business owners who arrived, believed the w
 
 **A direct line to the person who builds it.** The one who designs the site and writes its code is the one the client talks to — no account manager, no handoff, no relay.
 
-This is truthful precisely because teladevs is one developer, and since 2026-11-19 the site says so in its own voice rather than hiding behind a plural. A multi-person agency cannot copy the claim without lying, which is what makes it defensible.
+This is truthful precisely because teladev is one developer, and since 2026-11-19 the site says so in its own voice rather than hiding behind a plural. A multi-person agency cannot copy the claim without lying, which is what makes it defensible.
 
 **Design authorship varies by project** (owner, 2026-11-27): some sites the owner designs; for others an external designer is hired. The code and the client relationship are the owner's either way, which is what the claim above promises — so **the claim stays exactly as written** and is not to be softened or re-flagged. What does not vary: per-project copy may never claim authorship of a design that was someone else's, so a case study names the designer's role when one was hired (see Kristupo festivalis).
 
@@ -69,7 +69,7 @@ Explicitly undecided — **do not invent values for these**:
 
 ## Brand Commitments
 
-- **Name:** teladevs, displayed as the lowercase wordmark `teladevs`.
+- **Name:** teladev, displayed as the lowercase wordmark `teladev`. Renamed from `teladevs` on 2026-12-01 (owner): the trailing "s" read as a plural and implied a team, which is the last trace of the retired company voice. The **domains `teladevs.lt` and `teladevs.com`, the mailbox `info@teladevs.com`, and the npm package name stay as registered** — only the displayed wordmark changed. The owner plans to **buy `teladev.lt` before launch** (stated 2026-12-02), which closes the gap between the wordmark and the domain; until then the wordmark reading `teladev` beside `info@teladevs.com` is a **known, accepted mismatch — do not "fix" either side of it.**
 - **Voice:** **first-person singular** — *"aš"* / *"I"* — across every surface and both locales. Confirmed 2026-11-19. The site previously used company voice (*"mes"* / *"we"*), which dated from a period when the owner worked with a partner; that arrangement ended and the plural was retired because a solo developer describing himself as "we" and then as "one person" on the next page reads as a contradiction. **Never reintroduce plural voice, and never imply a team, headcount, or colleagues.**
 - **Tagline** (CLAUDE.md): *"padėsime Jūsų verslui vystytis skaitmeninėje erdveje"*.
 - **Contact facts:** +370 620 31 139 · info@teladevs.com · Karmelitų g. 3, LT-01306 Vilnius.

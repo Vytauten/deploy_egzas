@@ -64,7 +64,7 @@ export default function Nav() {
           }}
           className="font-mono text-lg font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          teladevs
+          teladev
         </Link>
         <div className="flex items-center gap-2 sm:gap-4">
           <ul className="hidden items-center gap-1 sm:flex">

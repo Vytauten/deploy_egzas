@@ -33,7 +33,7 @@ export default async function Footer() {
         <div className="flex flex-col gap-10 sm:flex-row sm:justify-between sm:gap-16">
           <div className="flex flex-col items-start gap-3">
             <span className="font-mono text-lg font-semibold tracking-tight">
-              teladevs
+              teladev
             </span>
             <a href={contact.address.href} className={quiet}>
               {contact.address.display}
