@@ -2,6 +2,12 @@
   "common": {
     "todo": "TODO"
   },
+  "notFound": {
+    "code": "404",
+    "title": "There is no such page",
+    "body": "The link may be out of date, or there is a typo in the address.",
+    "metaTitle": "Page not found — teladev"
+  },
   "nav": {
     "works": "Work",
     "about": "About",

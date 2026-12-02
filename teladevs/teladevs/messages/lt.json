@@ -2,6 +2,12 @@
   "common": {
     "todo": "TODO"
   },
+  "notFound": {
+    "code": "404",
+    "title": "Tokio puslapio nėra",
+    "body": "Nuoroda gali būti pasenusi arba adrese įsivėlė klaida.",
+    "metaTitle": "Puslapis nerastas — teladev"
+  },
   "nav": {
     "works": "Darbai",
     "about": "Apie",
