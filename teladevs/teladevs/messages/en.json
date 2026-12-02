@@ -13,20 +13,13 @@
   },
   "footer": {
     "navLabel": "Footer navigation",
-    "rights": "© {year} teladev",
-    "photography": "Photography — vlphotography.lt"
+    "rights": "© {year} teladev"
   },
   "hero": {
     "headline": "I build. I launch. I maintain.",
     "subline": "Websites and online stores for Lithuanian business. You deal directly with the person who builds them.",
     "firstStep": "Let's talk about what you need — I'll find the best solution at the right price.",
-    "stats": "{projects}+ projects delivered · {years} yrs experience",
-    "scrollCue": "Scroll down"
-  },
-  "chip": {
-    "websites": "Websites",
-    "stores": "Online stores",
-    "seo": "SEO"
+    "stats": "{projects}+ projects delivered · {years} yrs experience"
   },
   "cta": {
     "viewWork": "View work",
@@ -52,7 +45,9 @@
     "externalLink": "Open live site",
     "type": {
       "website": "Website",
-      "store": "Online store"
+      "store": "Online store",
+      "rental": "Rental catalog",
+      "portfolio": "Portfolio"
     },
     "items": {
       "kristupo-festivalis": {

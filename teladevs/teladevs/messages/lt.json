@@ -13,20 +13,13 @@
   },
   "footer": {
     "navLabel": "Poraštės navigacija",
-    "rights": "© {year} teladev",
-    "photography": "Fotografija — vlphotography.lt"
+    "rights": "© {year} teladev"
   },
   "hero": {
     "headline": "Kuriu. Paleidžiu. Palaikau.",
     "subline": "Svetainės ir el. parduotuvės Lietuvos verslui. Dirbate tiesiogiai su tuo, kuris jas kuria.",
     "firstStep": "Pasikalbėkime apie Jūsų poreikius — parinksiu geriausią sprendimą optimaliausia kaina.",
-    "stats": "{projects}+ įgyvendintų projektų · {years} m. patirtis",
-    "scrollCue": "Slinkite žemyn"
-  },
-  "chip": {
-    "websites": "Tinklapiai",
-    "stores": "El. parduotuvės",
-    "seo": "SEO"
+    "stats": "{projects}+ įgyvendintų projektų · {years} m. patirtis"
   },
   "cta": {
     "viewWork": "Peržiūrėti darbus",
@@ -52,7 +45,9 @@
     "externalLink": "Atidaryti svetainę",
     "type": {
       "website": "Tinklapis",
-      "store": "El. parduotuvė"
+      "store": "El. parduotuvė",
+      "rental": "Nuomos katalogas",
+      "portfolio": "Portfolio"
     },
     "items": {
       "kristupo-festivalis": {

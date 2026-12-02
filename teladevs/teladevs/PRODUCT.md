@@ -57,9 +57,10 @@ Built and working:
 
 Explicitly undecided — **do not invent values for these**:
 
-- `year` and `type` are unset for all six projects in `data/projects.ts`. **Deliberately deferred to the end of the project** — not an oversight to be helpfully filled in.
+- `year` is unset for all six projects in `data/projects.ts`. **Deliberately deferred to the end of the project** — not an oversight to be helpfully filled in.
 - `tech` is **resolved: all six are WordPress builds** (confirmed 2026-11-19).
-- **`type` cannot simply be filled in.** `ProjectCard` renders `project.type` raw, so a value like `"website"` would show untranslated on the Lithuanian page. It needs mapping to a message key first — setting the field alone would ship an English word into LT.
+- `type` is **resolved for all six** (owner, 2026-12-02). The kinds are `website`, `store`, `rental` and `portfolio`, and what separates them is **what the site lets a visitor do**: a store has prices and a working checkout; a rental catalogue is browsable online but nothing is sold — the goods go out and come back; a portfolio shows work as its own end. **Monna Leona is a rental catalogue, not a store** (*Nuomos katalogas* / *Rental catalog*) — it has an add-to-cart, but the dresses are **rented**, so the cart is a reservation. **VL Photography is a portfolio.** The field is a union type mapped through next-intl, so an invented value fails to compile and no English word can leak onto the Lithuanian page.
+- The **Monna Leona descriptor still predates this** — *"A dress label's site with its collection catalogue"* / *"Suknelių prekės ženklo svetainė su kolekcijos katalogu"*. It says nothing false, but it was drafted before the rental model was confirmed and calls the client a dress *label*, which may not be what they are. Review it with the rest of the Claude-drafted descriptors.
 - The six `/projects` card descriptors were **drafted by Claude on 2026-11-19 from the live sites' visible content** and need the owner's review. They describe what each site is and claim nothing about scope, results or dates.
 - `projects.intro`, `projects.meta.description`, the case-study CTA and the Kristupas `metaDescription` were **written by Claude on 2026-11-26** from facts already established here (six sites, five client and one personal, all WordPress) plus the approved first-person positioning. They assert no outcome, metric or date, and need the owner's review.
 - The hero stat line (`{projects}+ delivered`, `{years} experience`) has no real numbers and is deliberately not rendered.

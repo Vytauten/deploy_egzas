@@ -3,9 +3,17 @@
 
 // Which kind of build a project was, as a key rather than a label: the
 // card renders it through next-intl, so the Lithuanian page never shows an
-// English word. "store" means the site actually sells — a product list with
-// prices and a working cart — not merely that the business has goods.
-export type ProjectType = "website" | "store";
+// English word.
+//
+// The distinction between the three content kinds is what the site lets a
+// visitor DO, not what the business sells:
+//   store     — a product list with prices and a working checkout.
+//   rental    — the range is browsable online, but nothing is sold: the
+//               goods go out and come back. Monna Leona rents its
+//               dresses, so its add-to-cart is a reservation, not a
+//               sale (owner, 2026-12-02).
+//   portfolio — work shown as its own end, with nothing to buy.
+export type ProjectType = "website" | "store" | "rental" | "portfolio";
 
 export type ProjectImage = {
   // null renders a placeholder block instead of an image.
@@ -89,7 +97,9 @@ export const projects: Project[] = [
     name: "Monna Leona",
     url: "https://monnaleona.lt",
     year: null,
-    type: "store",
+    // Owner, 2026-12-02: a rental catalogue. It has a cart, but the
+    // dresses are rented rather than sold, so "store" overstated it.
+    type: "rental",
     tech: ["WordPress"],
     images: [heroShot("monna-leona")],
     featured: false,
@@ -111,7 +121,8 @@ export const projects: Project[] = [
     name: "VL Photography",
     url: "https://vlphotography.lt",
     year: null,
-    type: "website",
+    // Owner, 2026-12-02: a photography portfolio, not a general website.
+    type: "portfolio",
     tech: ["WordPress"],
     images: [heroShot("vl-photography")],
     featured: false,
