@@ -11,6 +11,11 @@
     "menuOpen": "Atidaryti meniu",
     "menuClose": "Uždaryti meniu"
   },
+  "footer": {
+    "navLabel": "Poraštės navigacija",
+    "rights": "© {year} teladevs",
+    "photography": "Fotografija — vlphotography.lt"
+  },
   "hero": {
     "headline": "Kuriu. Paleidžiu. Palaikau.",
     "subline": "Svetainės ir el. parduotuvės Lietuvos verslui. Dirbate tiesiogiai su tuo, kuris jas kuria.",
@@ -45,6 +50,10 @@
     "intro": "Atrinkti mano kurti tinklalapiai, daugiausia skirti Lietuvos verslams.",
     "personalTag": "Asmeninis projektas",
     "externalLink": "Atidaryti svetainę",
+    "type": {
+      "website": "Tinklapis",
+      "store": "El. parduotuvė"
+    },
     "items": {
       "kristupo-festivalis": {
         "descriptor": "Muzikos festivalio svetainė su programa ir informacija lankytojams."

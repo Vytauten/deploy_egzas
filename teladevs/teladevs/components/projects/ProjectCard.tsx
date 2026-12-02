@@ -38,7 +38,7 @@ export default function ProjectCard({
 
   const image = project.images[0] ?? { src: null, aspect: 16 / 10 };
   const chips = [
-    project.type ?? tCommon("todo"),
+    project.type ? t(`type.${project.type}`) : tCommon("todo"),
     ...(project.tech.length > 0 ? project.tech.slice(0, 3) : [tCommon("todo")]),
   ];
 

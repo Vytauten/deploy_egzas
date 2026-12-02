@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import Nav from "@/components/layout/Nav";
+import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import LocaleSwap from "@/components/motion/LocaleSwap";
 import "../globals.css";
@@ -62,6 +63,7 @@ export default async function LocaleLayout({
             <LocaleSwap />
             <Nav />
             {children}
+            <Footer />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

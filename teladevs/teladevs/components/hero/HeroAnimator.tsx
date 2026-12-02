@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { durations, eases, staggers } from "@/lib/motion";
+import { bindOneLetterWords } from "@/lib/typography";
 
 gsap.registerPlugin(useGSAP, SplitText);
 
@@ -42,6 +43,21 @@ export default function HeroAnimator({
           type: "words,chars",
           aria: "auto",
           autoSplit: true,
+          // Re-binds the one-letter words, because SplitText unbinds them.
+          // With reduceWhiteSpace on — the default — it runs every text
+          // node through `replace(/\s+/g, " ")` (SplitText.js:87), and
+          // JavaScript's \s includes U+00A0, so the non-breaking spaces
+          // HeroHeadline rendered are collapsed into ordinary ones and
+          // "I" is free to end a line again. prepareText is the hook that
+          // runs immediately after that collapse, so binding here is the
+          // last word on the text and survives every autoSplit re-split
+          // on font load and resize.
+          //
+          // The alternative, reduceWhiteSpace: false, would preserve the
+          // character but also stop collapsing real whitespace, turning
+          // any double space or newline in a future headline into empty
+          // word elements. This changes nothing but the one character.
+          prepareText: bindOneLetterWords,
           onSplit: (self) => {
             // Hiding the subline, chips and buttons happens HERE, inside
             // onSplit, and the placement is the whole point. Run before

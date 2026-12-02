@@ -11,6 +11,11 @@
     "menuOpen": "Open menu",
     "menuClose": "Close menu"
   },
+  "footer": {
+    "navLabel": "Footer navigation",
+    "rights": "© {year} teladevs",
+    "photography": "Photography — vlphotography.lt"
+  },
   "hero": {
     "headline": "I build. I launch. I maintain.",
     "subline": "Websites and online stores for Lithuanian business. You deal directly with the person who builds them.",
@@ -45,6 +50,10 @@
     "intro": "Selected websites I've developed, primarily for Lithuanian businesses.",
     "personalTag": "Personal project",
     "externalLink": "Open live site",
+    "type": {
+      "website": "Website",
+      "store": "Online store"
+    },
     "items": {
       "kristupo-festivalis": {
         "descriptor": "A music festival site with the programme and visitor information."

@@ -1,6 +1,12 @@
 // Single source of truth for project data. Narrative copy (descriptors,
 // case-study text) lives in messages/*.json, never here.
 
+// Which kind of build a project was, as a key rather than a label: the
+// card renders it through next-intl, so the Lithuanian page never shows an
+// English word. "store" means the site actually sells — a product list with
+// prices and a working cart — not merely that the business has goods.
+export type ProjectType = "website" | "store";
+
 export type ProjectImage = {
   // null renders a placeholder block instead of an image.
   src: string | null;
@@ -12,7 +18,7 @@ export type Project = {
   name: string; // TODO: confirm display names
   url: string;
   year: string | null; // TODO: real year — do not guess
-  type: string | null; // TODO: machine tag (e.g. "website" | "store")
+  type: ProjectType | null;
   tech: string[]; // confirmed 2026-11-19: all six are WordPress builds
   images: ProjectImage[];
   featured: boolean;
@@ -44,7 +50,7 @@ export const projects: Project[] = [
     name: "Kristupo festivalis",
     url: "https://kristupofestivalis.lt",
     year: "2021",
-    type: null,
+    type: "website",
     tech: ["WordPress"],
     // Hero image + three gallery images on the case-study page.
     images: [
@@ -61,7 +67,7 @@ export const projects: Project[] = [
     name: "Po kelionės",
     url: "https://www.pokeliones.lt",
     year: null,
-    type: null,
+    type: "website",
     tech: ["WordPress"],
     images: [heroShot("pokeliones")],
     featured: false,
@@ -72,7 +78,7 @@ export const projects: Project[] = [
     name: "Naudoti konteineriai",
     url: "https://naudotikonteineriai.lt",
     year: null,
-    type: null,
+    type: "store",
     tech: ["WordPress"],
     images: [heroShot("naudoti-konteineriai")],
     featured: false,
@@ -83,7 +89,7 @@ export const projects: Project[] = [
     name: "Monna Leona",
     url: "https://monnaleona.lt",
     year: null,
-    type: null,
+    type: "store",
     tech: ["WordPress"],
     images: [heroShot("monna-leona")],
     featured: false,
@@ -94,7 +100,7 @@ export const projects: Project[] = [
     name: "NT Švara",
     url: "https://www.ntsvara.lt",
     year: null,
-    type: null,
+    type: "website",
     tech: ["WordPress"],
     images: [heroShot("nt-svara")],
     featured: false,
@@ -105,7 +111,7 @@ export const projects: Project[] = [
     name: "VL Photography",
     url: "https://vlphotography.lt",
     year: null,
-    type: null,
+    type: "website",
     tech: ["WordPress"],
     images: [heroShot("vl-photography")],
     featured: false,
