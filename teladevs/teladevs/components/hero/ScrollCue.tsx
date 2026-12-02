@@ -12,10 +12,13 @@ gsap.registerPlugin(useGSAP);
 // with the headline. Under prefers-reduced-motion it is simply present.
 //
 // It used to read "Slinkite žemyn" while carrying pointer-events-none:
-// it told you to scroll and then refused to be touched. The words are
-// gone and the moving hairline stays, so the cue now suggests rather
-// than instructs — and with no text left it is purely decorative, hence
-// aria-hidden on the whole thing.
+// it told you to scroll and then refused to be touched. With the words
+// gone it suggests rather than instructs, and it is purely decorative,
+// hence aria-hidden on the whole thing.
+//
+// The mark is a drawn chevron rather than a "⌄" character: a glyph is
+// whatever face happens to render it, at whatever weight that face
+// decided, which is not a decision this site gets to make.
 export default function ScrollCue() {
   const container = useRef<HTMLDivElement>(null);
 
@@ -32,44 +35,57 @@ export default function ScrollCue() {
           ease: eases.out.gsap,
         });
 
-        // A travelling fill inside the hairline, rather than a bouncing
-        // arrow: it reads as direction without drawing attention.
-        gsap.fromTo(
-          "[data-cue-fill]",
-          { yPercent: -100 },
-          {
-            yPercent: 200,
-            duration: durations.slow * 2,
-            ease: "none",
-            repeat: -1,
-            delay: 1.4,
-          }
-        );
+        // Falls and dissolves, rather than bouncing. A bounce is the
+        // default for this component everywhere on the web, it pulls the
+        // eye back up on every cycle, and the thing being signalled only
+        // ever goes one way. This settles, then drops out of frame.
+        const drift = gsap.timeline({
+          repeat: -1,
+          repeatDelay: 0.5,
+          delay: 1.4,
+        });
+
+        drift
+          .fromTo(
+            "[data-cue-chevron]",
+            { y: -6, opacity: 0 },
+            { y: 0, opacity: 1, duration: durations.base, ease: eases.out.gsap }
+          )
+          .to("[data-cue-chevron]", {
+            y: 10,
+            opacity: 0,
+            duration: durations.slow,
+            ease: eases.inOut.gsap,
+          });
       });
     },
     { scope: container }
   );
 
-  // Only shown where the hero is two-column and the foot of the section
-  // is genuinely empty. Below lg the visual fills that space, and a
-  // stacked hero already reads as "there is more below".
   return (
     <div
       ref={container}
       data-scroll-cue
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-3"
+      className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center"
     >
-      {/* The track was --border, 1.2:1 against the page and effectively
-          invisible, so the travelling fill had nothing to travel in and
-          read as a stray tick floating under the words. --edge gives it
-          a line to move along. */}
-      <span
-        aria-hidden="true"
-        className="relative block h-8 w-px overflow-hidden bg-edge"
+      {/* text-muted, not --edge: this is a mark rather than a hairline,
+          and a 1.5px stroke at an edge token's contrast disappears on a
+          bright screen. One stroke width, round joins, currentColor —
+          the same drawing rules any later icon on this site has to
+          follow. */}
+      <svg
+        data-cue-chevron
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="block h-5 w-5 text-muted"
       >
-        <span data-cue-fill className="absolute inset-x-0 h-1/2 bg-foreground" />
-      </span>
+        <path d="m5 9 7 7 7-7" />
+      </svg>
     </div>
   );
 }
