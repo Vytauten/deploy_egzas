@@ -19,6 +19,14 @@
      --border would put heavy lines around every quiet surface. */
   --edge: #868d98;
 
+  /* The ground a whole section sits on, so the page reads as planes
+     rather than one uniform sheet with headings at intervals. Distinct
+     from --surface, which is what a card is made of: a card sits ON the
+     page and goes brighter, a band IS the page for that stretch and
+     steps away from it. Keeping them apart means a card on a band still
+     lifts off it. */
+  --band: #eceef1;
+
   /* Two light sources of different temperature, for the hero's glass.
      Cool key from the accent, warm counter-light opposite it — a lighting
      decision, which is why they are not one gradient. These replace the
@@ -39,6 +47,8 @@
 
   --edge: #636b78;
 
+  --band: #15191e;
+
   --decor-cool: #7c96fd;
   --decor-warm: #e2944f;
 }
@@ -52,6 +62,7 @@
   --color-accent: var(--accent);
   --color-success: var(--success);
   --color-edge: var(--edge);
+  --color-band: var(--band);
   --font-sans: var(--font-geist-sans);
   --font-display: var(--font-syne);
   --font-mono: var(--font-geist-mono);

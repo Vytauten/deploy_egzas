@@ -45,8 +45,12 @@ export default async function AboutPage({ params }: Props) {
           <p className="mt-5 text-lg leading-relaxed text-muted">
             {t("subhead")}
           </p>
+          {/* Pans upward like the hero's Get in touch button. Both go to
+              the same page, so arriving by one should not feel like a
+              different kind of move than arriving by the other. */}
           <Link
             href="/contact"
+            transitionTypes={[PAN_UP]}
             className="mt-6 inline-block text-sm underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {t("contactLink")}
