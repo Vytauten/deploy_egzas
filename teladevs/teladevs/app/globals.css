@@ -451,3 +451,24 @@ html {
     display: none;
   }
 }
+
+/* The headline's masked line reveal.
+   
+   SplitText's `mask: "lines"` wraps each line in a clone of itself with
+   `overflow: clip`, so the clip box is exactly the line box — and a line
+   box set at leading 1.05 is tighter than the glyphs it holds. This
+   headline is read in Lithuanian, where "Paleidžiu." carries a
+   descending p under a caron, so whatever hangs below the baseline is
+   precisely what a clip box that tight would cut off.
+   
+   The padding grows the clip box past the descender; the negative margin
+   on the mask takes that space back out of the layout, so the leading is
+   unchanged and nothing moves. Values are measured against the rendered
+   line box, not chosen — see the overflow check in the verification. */
+[data-hero-headline] .hero-line {
+  padding-bottom: 0.16em;
+}
+
+[data-hero-headline] .hero-line-mask {
+  margin-bottom: -0.16em;
+}

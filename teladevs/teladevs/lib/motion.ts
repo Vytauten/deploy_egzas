@@ -44,9 +44,25 @@ export const localeRewrite = {
 // so that spent 0.9s on the stagger alone before the rest of the hero
 // could begin — the reveal read as slow rather than deliberate, and the
 // page sat without a visible call to action for well over a second.
+// `lines` paces the entrance, `chars` the language switch. The headline
+// is three short sentences, so on arrival it lands as three units rather
+// than as 28 characters crossing the screen in a wave. A switch is the
+// opposite case: the page around it is being rewritten character by
+// character, so the headline sweeps left to right at `chars` to read as
+// part of the same gesture.
 export const staggers = {
+  lines: 0.09,
   chars: 0.012,
   items: 0.08,
+} as const;
+
+// The headline's two jobs, kept apart because they mean different things.
+// Arriving is allowed to take its time — nothing is being replaced. A
+// language switch has to be finished inside localeRewrite.sweep, or the
+// headline is still moving after the rest of the page has settled.
+export const headline = {
+  enter: durations.slow,
+  swap: 0.22,
 } as const;
 
 // Scroll-driven reveals (ScrollTrigger). The entrance runs between

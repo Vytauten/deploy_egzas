@@ -139,7 +139,7 @@ export default function MobileMenu({ links }: { links: readonly MenuLink[] }) {
               </ul>
               <div className="mt-2 flex items-center justify-between border-t border-border px-3 pt-3 pb-1">
                 <ThemeToggle />
-                <LocaleSwitcher onSwitch={() => setOpen(false)} />
+                <LocaleSwitcher scope="menu" onSwitch={() => setOpen(false)} />
               </div>
             </motion.div>
           </>
