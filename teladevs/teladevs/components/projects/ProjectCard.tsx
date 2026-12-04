@@ -28,9 +28,15 @@ function ArrowOutIcon() {
 export default function ProjectCard({
   project,
   featured = false,
+  priority = false,
 }: {
   project: Project;
   featured?: boolean;
+  // Set on the one card whose image is the Largest Contentful Paint, so
+  // it is fetched immediately instead of waiting its turn behind the
+  // lazy-loaded rest of the grid. Default false: marking several images
+  // priority is the same as marking none.
+  priority?: boolean;
 }) {
   const t = useTranslations("projects");
   const tCommon = useTranslations("common");
@@ -59,6 +65,7 @@ export default function ProjectCard({
                 ? "(min-width: 1152px) 1152px, 100vw"
                 : "(min-width: 640px) 50vw, 100vw"
             }
+            priority={priority}
             aspectOverride={featured ? 21 / 10 : undefined}
           />
         </motion.div>

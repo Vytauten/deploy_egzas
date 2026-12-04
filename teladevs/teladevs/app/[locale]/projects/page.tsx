@@ -49,9 +49,19 @@ export default async function ProjectsPage({ params }: Props) {
             {t("intro")}
           </p>
           <ul className="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-2">
-            {featured.map((project) => (
+            {/* The first featured card spans both columns at the top of
+                the grid, so its screenshot is this page's Largest
+                Contentful Paint. Only that one gets `priority` — Next
+                warns when the LCP image is lazy-loaded, and marking the
+                whole grid priority would put every screenshot in the
+                critical path and help none of them. */}
+            {featured.map((project, index) => (
               <li key={project.slug} data-reveal className="sm:col-span-2">
-                <ProjectCard project={project} featured />
+                <ProjectCard
+                  project={project}
+                  featured
+                  priority={index === 0}
+                />
               </li>
             ))}
             {rest.map((project) => (
