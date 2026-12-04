@@ -8,6 +8,13 @@
     "body": "The link may be out of date, or there is a typo in the address.",
     "metaTitle": "Page not found — teladev"
   },
+  "error": {
+    "eyebrow": "Error",
+    "title": "Something broke",
+    "body": "This page didn't load. Try again — and if it still fails, write to me.",
+    "retry": "Try again",
+    "reference": "Error reference"
+  },
   "nav": {
     "works": "Work",
     "about": "About",

@@ -8,6 +8,13 @@
     "body": "Nuoroda gali būti pasenusi arba adrese įsivėlė klaida.",
     "metaTitle": "Puslapis nerastas — teladev"
   },
+  "error": {
+    "eyebrow": "Klaida",
+    "title": "Kažkas sugedo",
+    "body": "Šis puslapis neužsikrovė. Pabandykite dar kartą — o jei vis tiek nepavyks, parašykite man.",
+    "retry": "Bandyti dar kartą",
+    "reference": "Klaidos nuoroda"
+  },
   "nav": {
     "works": "Darbai",
     "about": "Apie",
