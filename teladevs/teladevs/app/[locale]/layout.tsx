@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { Geist, Geist_Mono, Syne } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/metadata";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
@@ -36,6 +38,19 @@ const syne = Syne({
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
+
+// The one place the production origin is declared, so every descendant
+// resolves its canonical URL, its hreflang alternates and its Open Graph
+// image against teladevs.lt. Pages set only their own relative paths via
+// localeAlternates() and inherit this.
+//
+// It has to live on the layout rather than on each page: the 404 at
+// [locale]/[...rest] inherits this segment's opengraph-image but returns
+// next to no metadata of its own, and without a base here Next falls back
+// to http://localhost:3000 for that route's og:image.
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+};
 
 export default async function LocaleLayout({
   children,

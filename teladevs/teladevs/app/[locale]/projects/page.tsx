@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t("title"),
     description: t("description"),
-    ...localeAlternates(locale, "/projects"),
+    ...(await localeAlternates(locale, "/projects")),
   };
 }
 
