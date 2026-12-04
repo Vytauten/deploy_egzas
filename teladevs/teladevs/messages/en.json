@@ -79,7 +79,6 @@
   "caseStudy": {
     "backToAll": "All projects",
     "clientLabel": "Client",
-    "yearLabel": "Year",
     "roleLabel": "Role",
     "liveLabel": "Live site",
     "visitSite": "Visit site",
@@ -126,7 +125,7 @@
       },
       "build": {
         "title": "Build",
-        "body": "I build a fast site, made for phones and ready for search engines."
+        "body": "I build a modern, fast site that works just as well on a phone, a tablet and a desktop, and I get it ready for search engines."
       },
       "launch": {
         "title": "Launch",

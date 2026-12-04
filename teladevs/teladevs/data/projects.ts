@@ -25,7 +25,6 @@ export type Project = {
   slug: string;
   name: string; // TODO: confirm display names
   url: string;
-  year: string | null; // TODO: real year — do not guess
   type: ProjectType | null;
   tech: string[]; // confirmed 2026-11-19: all six are WordPress builds
   images: ProjectImage[];
@@ -57,7 +56,6 @@ export const projects: Project[] = [
     slug: "kristupo-festivalis",
     name: "Kristupo festivalis",
     url: "https://kristupofestivalis.lt",
-    year: "2021",
     type: "website",
     tech: ["WordPress"],
     // Hero image + three gallery images on the case-study page.
@@ -74,7 +72,6 @@ export const projects: Project[] = [
     slug: "pokeliones",
     name: "Po kelionės",
     url: "https://www.pokeliones.lt",
-    year: null,
     type: "website",
     tech: ["WordPress"],
     images: [heroShot("pokeliones")],
@@ -85,7 +82,6 @@ export const projects: Project[] = [
     slug: "naudoti-konteineriai",
     name: "Naudoti konteineriai",
     url: "https://naudotikonteineriai.lt",
-    year: null,
     type: "store",
     tech: ["WordPress"],
     images: [heroShot("naudoti-konteineriai")],
@@ -96,7 +92,6 @@ export const projects: Project[] = [
     slug: "monna-leona",
     name: "Monna Leona",
     url: "https://monnaleona.lt",
-    year: null,
     // Owner, 2026-12-02: a rental catalogue. It has a cart, but the
     // dresses are rented rather than sold, so "store" overstated it.
     type: "rental",
@@ -109,7 +104,6 @@ export const projects: Project[] = [
     slug: "nt-svara",
     name: "NT Švara",
     url: "https://www.ntsvara.lt",
-    year: null,
     type: "website",
     tech: ["WordPress"],
     images: [heroShot("nt-svara")],
@@ -120,7 +114,6 @@ export const projects: Project[] = [
     slug: "vl-photography",
     name: "VL Photography",
     url: "https://vlphotography.lt",
-    year: null,
     // Owner, 2026-12-02: a photography portfolio, not a general website.
     type: "portfolio",
     tech: ["WordPress"],

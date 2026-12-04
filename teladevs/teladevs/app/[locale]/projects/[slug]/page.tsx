@@ -57,9 +57,12 @@ export default async function CaseStudyPage({ params }: Props) {
     </span>
   );
 
+  // Client and role only. The year was dropped on the owner's
+  // instruction (2026-12-04): the work is not dated anywhere on the site,
+  // so a date here would be the one place a visitor could judge a project
+  // by its age rather than by what it is.
   const meta = [
     { label: t("clientLabel"), value: tItem("client") },
-    { label: t("yearLabel"), value: project.year },
     { label: t("roleLabel"), value: tItem("role") },
   ];
 

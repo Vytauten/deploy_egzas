@@ -79,7 +79,6 @@
   "caseStudy": {
     "backToAll": "Visi darbai",
     "clientLabel": "Klientas",
-    "yearLabel": "Metai",
     "roleLabel": "Vaidmuo",
     "liveLabel": "Svetainė",
     "visitSite": "Aplankyti svetainę",
@@ -126,7 +125,7 @@
       },
       "build": {
         "title": "Kūrimas",
-        "body": "Sukuriu greitą svetainę, pritaikytą telefonams ir paruoštą paieškos sistemoms."
+        "body": "Sukuriu modernią, greitą svetainę, kuri vienodai gerai veikia telefone, planšetėje ir kompiuteryje, ir paruošiu ją paieškos sistemoms."
       },
       "launch": {
         "title": "Paleidimas",
