@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { contact } from "@/data/contact";
+import FooterNav from "@/components/layout/FooterNav";
 
 // The page used to stop at the street address, with nothing under it. A
 // business site that ends mid-air reads as one that failed to finish
@@ -53,16 +53,11 @@ export default async function Footer() {
             </a>
           </div>
 
+          {/* The list itself is a Client Component: the route pan has to
+              know which page the visitor is leaving, and that is a hook.
+              Everything else in this footer stays on the server. */}
           <nav aria-label={t("navLabel")}>
-            <ul className="flex flex-col gap-2">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={quiet}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <FooterNav links={links} linkClassName={quiet} />
           </nav>
         </div>
 
