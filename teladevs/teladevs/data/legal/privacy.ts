@@ -32,7 +32,18 @@ export const privacyPolicy: LegalDocuments = {
         paragraphs: [
           `Duomenų valdytojas — ${controller.companyName}, įmonės kodas ${controller.companyCode}, ${controller.address.display}.`,
           "Tai mano įmonė: už visus šioje svetainėje tvarkomus asmens duomenis atsakau aš.",
-          `Bet kuriuo šioje politikoje aprašytu klausimu rašykite ${controller.email.display} arba skambinkite ${controller.phone.display}.`,
+          // Segments rather than one string: the address and the number
+          // are the two things on this page a visitor might actually
+          // want to act on, so they are real mailto: and tel: links.
+          // Both come from data/contact.ts, so there is still exactly
+          // one place where either value is written down.
+          [
+            "Bet kuriuo šioje politikoje aprašytu klausimu rašykite ",
+            { label: controller.email.display, href: controller.email.href },
+            " arba skambinkite ",
+            { label: controller.phone.display, href: controller.phone.href },
+            ".",
+          ],
         ],
       },
       {
@@ -78,7 +89,6 @@ export const privacyPolicy: LegalDocuments = {
           {
             label: "Google privatumo politika",
             href: GOOGLE_PRIVACY_URL,
-            external: true,
           },
         ],
       },
@@ -115,7 +125,11 @@ export const privacyPolicy: LegalDocuments = {
       {
         heading: "Kaip pasinaudoti šiomis teisėmis",
         paragraphs: [
-          `Užtenka parašyti ${controller.email.display}. Atsakau per vieną mėnesį. Jei prašymas neaiškus, pirma paklausiu, ko tiksliai prašote, o ne atmesiu jį.`,
+          [
+            "Užtenka parašyti ",
+            { label: controller.email.display, href: controller.email.href },
+            ". Atsakau per vieną mėnesį. Jei prašymas neaiškus, pirma paklausiu, ko tiksliai prašote, o ne atmesiu jį.",
+          ],
           "Sutikimą dėl slapukų galite pakeisti nelaukdami mano atsakymo: svetainės apačioje yra Slapukų nustatymai. Jei nesutinkate, statistikos slapukai iš jūsų naršyklės ištrinami.",
         ],
       },
@@ -129,7 +143,6 @@ export const privacyPolicy: LegalDocuments = {
           {
             label: "vdai.lrv.lt",
             href: supervisoryAuthority.website,
-            external: true,
           },
         ],
       },
@@ -162,7 +175,13 @@ export const privacyPolicy: LegalDocuments = {
         paragraphs: [
           `The data controller is ${controller.companyName}, company code ${controller.companyCode}, ${controller.address.display}.`,
           "That is my company: I am responsible for every piece of personal data this site handles.",
-          `For anything described in this policy, write to ${controller.email.display} or call ${controller.phone.display}.`,
+          [
+            "For anything described in this policy, write to ",
+            { label: controller.email.display, href: controller.email.href },
+            " or call ",
+            { label: controller.phone.display, href: controller.phone.href },
+            ".",
+          ],
         ],
       },
       {
@@ -208,7 +227,6 @@ export const privacyPolicy: LegalDocuments = {
           {
             label: "Google's privacy policy",
             href: GOOGLE_PRIVACY_URL,
-            external: true,
           },
         ],
       },
@@ -245,7 +263,11 @@ export const privacyPolicy: LegalDocuments = {
       {
         heading: "How to use those rights",
         paragraphs: [
-          `Write to ${controller.email.display}. I reply within one month. If a request is unclear I will ask what exactly you want rather than refuse it.`,
+          [
+            "Write to ",
+            { label: controller.email.display, href: controller.email.href },
+            ". I reply within one month. If a request is unclear I will ask what exactly you want rather than refuse it.",
+          ],
           "You do not need to wait for me to change your cookie choice: Cookie settings is at the bottom of every page. If you decline, the statistics cookies are removed from your browser.",
         ],
       },
@@ -259,7 +281,6 @@ export const privacyPolicy: LegalDocuments = {
           {
             label: "vdai.lrv.lt",
             href: supervisoryAuthority.website,
-            external: true,
           },
         ],
       },

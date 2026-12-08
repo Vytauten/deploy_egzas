@@ -15,24 +15,35 @@
 
 import type { Locale } from "@/i18n/routing";
 
-// A link rendered under a section's paragraphs.
+// A link, either listed under a section or sitting inside a sentence.
 //
-// Links are a separate field rather than markup inside the prose because
+// Links are structured data rather than markup inside the prose because
 // the alternative is inventing a mini syntax ("[label](href)") and a
-// parser for it. Three links are needed in total — /privacy to /cookies,
-// /cookies back to /privacy, and Google's own policy — which is not
-// enough to justify that.
+// parser for it — and a parser that runs over legal text is a parser
+// that can mangle legal text.
+//
+// There is no `external` flag: how a link should behave is already in
+// its href, and a flag that can disagree with the href is a flag that
+// eventually will. The renderer classifies by scheme — `mailto:` and
+// `tel:` open the visitor's own app, `http(s)` leaves the site in a new
+// tab, anything else is an internal route that pans.
 export type LegalLink = {
   label: string;
   href: string;
-  // Set for links that leave the site, so the renderer can add
-  // rel="noopener" and an external-link affordance.
-  external?: boolean;
 };
+
+// A run inside a paragraph: either plain text or a link.
+export type LegalInline = string | LegalLink;
+
+// A paragraph is plain text, or — where something in the sentence has to
+// be clickable, such as the controller's email and phone — an ordered
+// run of segments. Keeping the plain-string form means the ninety-odd
+// paragraphs that need no links stay as readable as they were.
+export type LegalParagraph = string | LegalInline[];
 
 export type LegalSection = {
   heading: string;
-  paragraphs: string[];
+  paragraphs: LegalParagraph[];
   // Names a rendered block that belongs inside this section, after its
   // paragraphs — the cookie table, or the control that reopens the
   // consent banner.

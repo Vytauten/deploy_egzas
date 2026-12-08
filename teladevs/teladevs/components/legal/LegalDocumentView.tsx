@@ -1,6 +1,11 @@
 import { Link } from "@/i18n/navigation";
 import { controllerIsPlaceholder, policyUpdated } from "@/data/legal/controller";
-import type { LegalDocument, LegalSection } from "@/data/legal/types";
+import type {
+  LegalDocument,
+  LegalLink,
+  LegalParagraph,
+  LegalSection,
+} from "@/data/legal/types";
 import { panTypesBetween, PAN_UP } from "@/components/motion/PanTransition";
 import BackHomeLink from "@/components/layout/BackHomeLink";
 
@@ -13,6 +18,77 @@ import BackHomeLink from "@/components/layout/BackHomeLink";
 type Blocks = Partial<
   Record<NonNullable<LegalSection["block"]>, React.ReactNode>
 >;
+
+const linkClass =
+  "underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+// One renderer for every link in a legal document, whether it sits in a
+// sentence or in a section's list, so the two cannot drift apart.
+//
+// The href decides the behaviour:
+//
+// - mailto: and tel: hand off to the visitor's own mail client or
+//   dialler. They must be plain anchors — next-intl's Link would try to
+//   prefix them with a locale, and target="_blank" would open a blank
+//   tab next to the compose window.
+// - http(s) leaves the site, so it opens in a new tab with
+//   rel="noopener" (without it the opened page can reach back through
+//   window.opener) and carries a ↗ so the visitor knows before clicking.
+// - anything else is an internal route and pans like the rest of the
+//   site.
+function renderLink(link: LegalLink, currentPath: string, className: string) {
+  if (link.href.startsWith("mailto:") || link.href.startsWith("tel:")) {
+    return (
+      <a href={link.href} className={className}>
+        {link.label}
+      </a>
+    );
+  }
+
+  if (/^https?:\/\//.test(link.href)) {
+    return (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {link.label} ↗
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={link.href}
+      // The two policies sit side by side on the canvas, so crossing
+      // between them pans the way home and /about do.
+      transitionTypes={panTypesBetween(currentPath, link.href)}
+      className={className}
+    >
+      {link.label}
+    </Link>
+  );
+}
+
+// A paragraph is either a plain string or a run of segments, some of
+// which are links. Splitting on that here keeps every paragraph that
+// needs no links as a bare string in the data file.
+function renderParagraph(paragraph: LegalParagraph, currentPath: string) {
+  if (typeof paragraph === "string") {
+    return paragraph;
+  }
+
+  return paragraph.map((segment, index) =>
+    typeof segment === "string" ? (
+      segment
+    ) : (
+      <span key={`${segment.href}-${index}`}>
+        {renderLink(segment, currentPath, linkClass)}
+      </span>
+    ),
+  );
+}
 
 export default async function LegalDocumentView({
   document,
@@ -70,12 +146,15 @@ export default async function LegalDocumentView({
                 {section.heading}
               </h2>
 
-              {section.paragraphs.map((paragraph) => (
+              {section.paragraphs.map((paragraph, index) => (
                 <p
-                  key={paragraph}
+                  // Index, because a paragraph is no longer always a
+                  // string it can key itself by. The content is static
+                  // and never reorders, so the index is stable.
+                  key={index}
                   className="mt-4 leading-relaxed text-muted"
                 >
-                  {paragraph}
+                  {renderParagraph(paragraph, currentPath)}
                 </p>
               ))}
 
@@ -98,33 +177,7 @@ export default async function LegalDocumentView({
                 <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                   {section.links.map((link) => (
                     <li key={link.href}>
-                      {link.external ? (
-                        <a
-                          href={link.href}
-                          // noopener is the one that matters: without
-                          // it the opened tab can reach back through
-                          // window.opener.
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                        >
-                          {link.label} ↗
-                        </a>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          // The two policies sit side by side on the
-                          // canvas, so crossing between them pans the
-                          // way home and /about do.
-                          transitionTypes={panTypesBetween(
-                            currentPath,
-                            link.href,
-                          )}
-                          className="text-sm underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                        >
-                          {link.label}
-                        </Link>
-                      )}
+                      {renderLink(link, currentPath, `text-sm ${linkClass}`)}
                     </li>
                   ))}
                 </ul>
