@@ -26,7 +26,19 @@
   },
   "footer": {
     "navLabel": "Poraštės navigacija",
-    "rights": "© {year} teladev"
+    "rights": "© {year} teladev",
+    "legalLabel": "Teisinė informacija",
+    "privacy": "Privatumo politika",
+    "cookies": "Slapukų politika"
+  },
+  "consent": {
+    "bannerLabel": "Slapukų pasirinkimas",
+    "title": "Slapukai",
+    "body": "Norėčiau naudoti Google Analytics, kad matyčiau, kiek žmonių apsilanko ir kurie puslapiai jiems aktualūs. Be jūsų sutikimo nieko nerenku.",
+    "accept": "Sutinku",
+    "reject": "Nesutinku",
+    "more": "Daugiau",
+    "settings": "Slapukų nustatymai"
   },
   "hero": {
     "headline": "Kuriu. Paleidžiu. Palaikau.",

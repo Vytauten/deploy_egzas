@@ -10,6 +10,9 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import LocaleSwap from "@/components/motion/LocaleSwap";
+import { ConsentProvider } from "@/components/consent/ConsentProvider";
+import CookieBanner from "@/components/consent/CookieBanner";
+import Analytics from "@/components/consent/Analytics";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -74,11 +77,28 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <ThemeProvider>
-            <SmoothScroll />
-            <LocaleSwap />
-            <Nav />
-            {children}
-            <Footer />
+            {/* Inside NextIntlClientProvider because the banner and the
+                footer's settings control both call useTranslations, and
+                around everything because the banner, the analytics
+                loader and that control all read one decision.
+
+                The measurement id is read here, on the server, and
+                passed down — it is the only place the environment is
+                consulted. When it is unset, nothing asks for consent
+                and nothing measures. */}
+            <ConsentProvider gaId={process.env.NEXT_PUBLIC_GA_ID ?? null}>
+              {/* Ahead of the nav on purpose. It is painted at the
+                  bottom of the viewport, but a keyboard or screen
+                  reader user meets the cookie choice before the site's
+                  navigation rather than after the whole page. */}
+              <CookieBanner />
+              <SmoothScroll />
+              <LocaleSwap />
+              <Nav />
+              {children}
+              <Footer />
+              <Analytics />
+            </ConsentProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

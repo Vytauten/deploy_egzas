@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...except the template, which holds no values — only the names of the
+# variables the VPS has to set. Without this negation `.env*` above
+# swallows it and the deploy loses its only checklist.
+!.env.example
 
 # vercel
 .vercel

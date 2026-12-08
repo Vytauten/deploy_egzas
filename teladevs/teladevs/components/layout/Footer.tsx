@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { contact } from "@/data/contact";
 import FooterNav from "@/components/layout/FooterNav";
+import ConsentSettingsButton from "@/components/consent/ConsentSettingsButton";
 
 // The page used to stop at the street address, with nothing under it. A
 // business site that ends mid-air reads as one that failed to finish
@@ -61,12 +63,42 @@ export default async function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 border-t border-border pt-6">
+        {/* The legal row shares the bottom bar with the copyright rather
+            than becoming a third column above: these are obligations a
+            visitor goes looking for deliberately, not part of the site's
+            navigation, and the two-column block above is about making
+            contact. */}
+        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           {/* String, not a number: next-intl would otherwise group it
               through Intl.NumberFormat and print the year as 2,026. */}
           <p className="text-sm text-muted">
             {t("rights", { year: String(new Date().getFullYear()) })}
           </p>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {/* These two need no pan transition: PanTransition.tsx
+                places /projects, /about and /contact around home on one
+                canvas, and the legal pages are not on it. */}
+            <nav aria-label={t("legalLabel")}>
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <li>
+                  <Link href="/privacy" className={quiet}>
+                    {t("privacy")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cookies" className={quiet}>
+                    {t("cookies")}
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+
+            {/* Outside the nav, because it navigates nowhere — it
+                reopens the consent banner. It also renders nothing when
+                no analytics is configured. */}
+            <ConsentSettingsButton className={quiet} />
+          </div>
         </div>
       </div>
     </footer>

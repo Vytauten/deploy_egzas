@@ -66,5 +66,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...featuredProjects.flatMap((project) =>
       entries(`/projects/${project.slug}`, 0.6),
     ),
+    // Indexable, but last in priority: these exist because the law asks
+    // for them and because a visitor may want to check them, not to be
+    // found in search. Leaving them out of the sitemap would be the
+    // wrong instinct — a crawler finding a page linked from every
+    // footer but absent from the sitemap gets two contradictory
+    // signals.
+    ...entries("/privacy", 0.3),
+    ...entries("/cookies", 0.3),
   ];
 }

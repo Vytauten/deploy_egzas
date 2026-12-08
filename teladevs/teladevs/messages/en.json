@@ -26,7 +26,19 @@
   },
   "footer": {
     "navLabel": "Footer navigation",
-    "rights": "© {year} teladev"
+    "rights": "© {year} teladev",
+    "legalLabel": "Legal",
+    "privacy": "Privacy policy",
+    "cookies": "Cookie policy"
+  },
+  "consent": {
+    "bannerLabel": "Cookie choice",
+    "title": "Cookies",
+    "body": "I'd like to use Google Analytics to see how many people visit and which pages matter to them. Nothing is collected without your consent.",
+    "accept": "Accept",
+    "reject": "Decline",
+    "more": "More",
+    "settings": "Cookie settings"
   },
   "hero": {
     "headline": "I build. I launch. I maintain.",
