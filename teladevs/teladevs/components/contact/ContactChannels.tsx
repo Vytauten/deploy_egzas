@@ -48,7 +48,11 @@ export default async function ContactChannels() {
       </ChannelRow>
 
       <ChannelRow label={t("addressLabel")}>
-        <span className="block text-2xl font-medium tracking-tight sm:text-4xl">
+        {/* The same size as the phone and the email. It was a step
+            smaller because the address is the longest of the three, but
+            that made it read as the lesser channel — and all three are
+            equally ways of reaching a person. */}
+        <span className={`block ${valueClass}`}>
           {contact.address.display}
         </span>
         <a
