@@ -55,6 +55,18 @@ const PLACE: Record<string, readonly [number, number]> = {
   "/projects": [-1, 0],
   "/about": [1, 0],
   "/contact": [0, 1],
+  // The two legal documents sit on a shelf *below* home, opposite
+  // /contact. Reaching them pans down from anywhere on the canvas, and
+  // every way out of them pans back up — which is the reading the owner
+  // asked for, and the one that matches where a visitor expects this
+  // material to live: at the foot of the site, reached from the footer.
+  //
+  // Side by side on that shelf, so the two policies travel between each
+  // other the way home and /about do. They cross-link in both
+  // directions, and a pair of sibling documents swapping with no
+  // movement at all would be the one dead navigation on the site.
+  "/privacy": [0, -1],
+  "/cookies": [1, -1],
 };
 
 export function panTypesBetween(

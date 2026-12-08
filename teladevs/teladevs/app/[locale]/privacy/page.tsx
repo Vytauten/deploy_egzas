@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/metadata";
 import { privacyPolicy } from "@/data/legal/privacy";
 import LegalDocumentView from "@/components/legal/LegalDocumentView";
+import PanTransition from "@/components/motion/PanTransition";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -38,5 +39,12 @@ export default async function PrivacyPage({ params }: Props) {
     ? privacyPolicy[locale]
     : privacyPolicy[routing.defaultLocale];
 
-  return <LegalDocumentView document={document} />;
+  // The wrapper has to live in the page, never in the layout — a layout
+  // wrapper never unmounts, so React treats the navigation as an update
+  // and crossfades it instead of panning. See PanTransition.tsx.
+  return (
+    <PanTransition>
+      <LegalDocumentView document={document} currentPath="/privacy" />
+    </PanTransition>
+  );
 }

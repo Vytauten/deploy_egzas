@@ -2,8 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { durations, eases } from "@/lib/motion";
+import { panTypesBetween } from "@/components/motion/PanTransition";
 import { useConsent } from "@/components/consent/ConsentProvider";
 
 // The cookie choice. Shown when no decision is on record, and again when
@@ -25,6 +26,10 @@ export default function CookieBanner() {
   const t = useTranslations("consent");
   const { bannerOpen, accept, reject } = useConsent();
   const reduceMotion = useReducedMotion();
+  // The banner rides on every page, so where this link travels from
+  // depends on where the visitor happens to be — the same call the
+  // header makes.
+  const pathname = usePathname();
 
   // Identical for both choices — see the note above.
   const choiceClass =
@@ -82,6 +87,7 @@ export default function CookieBanner() {
             </button>
             <Link
               href="/cookies"
+              transitionTypes={panTypesBetween(pathname, "/cookies")}
               className="ml-auto rounded-sm text-sm text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {t("more")}

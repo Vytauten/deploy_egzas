@@ -1,7 +1,8 @@
-import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { controllerIsPlaceholder, policyUpdated } from "@/data/legal/controller";
 import type { LegalDocument, LegalSection } from "@/data/legal/types";
+import { panTypesBetween, PAN_UP } from "@/components/motion/PanTransition";
+import BackHomeLink from "@/components/layout/BackHomeLink";
 
 // Renders a whole legal document. Both /privacy and /cookies are this
 // component plus their own data, because they share every structural
@@ -15,16 +16,21 @@ type Blocks = Partial<
 
 export default async function LegalDocumentView({
   document,
+  currentPath,
   blocks,
 }: {
   document: LegalDocument;
+  // Which of the two documents this is, as it appears in PanTransition's
+  // PLACE map. Passed in rather than read from a hook: the page knows its
+  // own route statically, and panTypesBetween is a pure function, so the
+  // pan direction resolves on the server at build time instead of
+  // dragging this whole component across the client boundary for it.
+  currentPath: string;
   // Rendered content a section can call for by name — today only the
   // cookie table. Passed in rather than imported here so this component
   // stays unaware of /cookies specifically.
   blocks?: Blocks;
 }) {
-  const t = await getTranslations("cta");
-
   return (
     <main className="flex-1 px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
       <div className="mx-auto max-w-3xl">
@@ -107,6 +113,13 @@ export default async function LegalDocumentView({
                       ) : (
                         <Link
                           href={link.href}
+                          // The two policies sit side by side on the
+                          // canvas, so crossing between them pans the
+                          // way home and /about do.
+                          transitionTypes={panTypesBetween(
+                            currentPath,
+                            link.href,
+                          )}
                           className="text-sm underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           {link.label}
@@ -120,20 +133,12 @@ export default async function LegalDocumentView({
           ))}
         </div>
 
-        {/* No pan transition on these two pages, and no PanArrow.
-            components/motion/PanTransition.tsx places /projects, /about
-            and /contact around home on one canvas; the legal pages are
-            not rooms in that house, and giving them a direction would
-            assert a spatial relationship the design never made. So the
-            way back keeps the familiar pill shape without claiming a
-            heading. */}
+        {/* Both legal pages sit on a shelf below home, so the way back
+            is always upward — the reverse of the downward pan that
+            reached them. Same component, same arrow convention as every
+            other page around home. */}
         <div className="mt-16 border-t border-border pt-10">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {t("backHome")}
-          </Link>
+          <BackHomeLink direction={PAN_UP} />
         </div>
       </div>
     </main>

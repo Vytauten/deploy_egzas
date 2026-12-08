@@ -20,18 +20,24 @@ type FooterLink = { href: string; label: string };
 export default function FooterNav({
   links,
   linkClassName,
+  // The page nav stacks; the legal row runs along the bottom bar beside
+  // the copyright. Both need the same pan behaviour and the same hook,
+  // so the list direction is a prop rather than a second component that
+  // would drift from this one.
+  listClassName = "flex flex-col gap-2",
 }: {
   links: readonly FooterLink[];
   // Passed in rather than restated here, so the footer's quiet link
   // styling is defined once, next to the contact links it matches.
   linkClassName: string;
+  listClassName?: string;
 }) {
   // next-intl strips the locale, so this matches the pan map's keys
   // directly — the same call the header makes.
   const pathname = usePathname();
 
   return (
-    <ul className="flex flex-col gap-2">
+    <ul className={listClassName}>
       {links.map((link) => (
         <li key={link.href}>
           <Link

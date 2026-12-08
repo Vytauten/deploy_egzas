@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { contact } from "@/data/contact";
 import FooterNav from "@/components/layout/FooterNav";
 import ConsentSettingsButton from "@/components/consent/ConsentSettingsButton";
@@ -24,6 +23,11 @@ export default async function Footer() {
     { href: "/projects", label: tNav("works") },
     { href: "/about", label: tNav("about") },
     { href: "/contact", label: tNav("contact") },
+  ] as const;
+
+  const legalLinks = [
+    { href: "/privacy", label: t("privacy") },
+    { href: "/cookies", label: t("cookies") },
   ] as const;
 
   // Muted until touched, like the header's links. The focus ring is the
@@ -76,22 +80,16 @@ export default async function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {/* These two need no pan transition: PanTransition.tsx
-                places /projects, /about and /contact around home on one
-                canvas, and the legal pages are not on it. */}
+            {/* Through FooterNav, so these pan like every other link on
+                the site: the legal pages sit below home on the canvas,
+                so reaching them travels down and leaving them travels
+                back up. */}
             <nav aria-label={t("legalLabel")}>
-              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <li>
-                  <Link href="/privacy" className={quiet}>
-                    {t("privacy")}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/cookies" className={quiet}>
-                    {t("cookies")}
-                  </Link>
-                </li>
-              </ul>
+              <FooterNav
+                links={legalLinks}
+                linkClassName={quiet}
+                listClassName="flex flex-wrap items-center gap-x-5 gap-y-2"
+              />
             </nav>
 
             {/* Outside the nav, because it navigates nowhere — it

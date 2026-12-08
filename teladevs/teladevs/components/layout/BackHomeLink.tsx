@@ -4,14 +4,20 @@ import {
   PAN_DOWN,
   PAN_LEFT,
   PAN_RIGHT,
+  PAN_UP,
 } from "@/components/motion/PanTransition";
 import PanArrow, { arrowLeads } from "@/components/motion/PanArrow";
 
 // The way back to home from one of the pages around it. Each page sits on
 // its own side of the canvas, so each travels a different way home: from
-// /projects the camera pans right, from /about left, from /contact down —
-// in every case the reverse of the trip that got the visitor there.
-type HomeDirection = typeof PAN_LEFT | typeof PAN_RIGHT | typeof PAN_DOWN;
+// /projects the camera pans right, from /about left, from /contact down,
+// and from the legal pages on the shelf below home, up — in every case
+// the reverse of the trip that got the visitor there.
+type HomeDirection =
+  | typeof PAN_LEFT
+  | typeof PAN_RIGHT
+  | typeof PAN_DOWN
+  | typeof PAN_UP;
 
 export default async function BackHomeLink({
   direction,
