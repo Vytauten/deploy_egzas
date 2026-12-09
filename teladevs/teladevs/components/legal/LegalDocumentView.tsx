@@ -20,7 +20,7 @@ type Blocks = Partial<
 >;
 
 const linkClass =
-  "underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "link-wipe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 // One renderer for every link in a legal document, whether it sits in a
 // sentence or in a section's list, so the two cannot drift apart.

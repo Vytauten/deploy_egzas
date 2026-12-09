@@ -4,8 +4,13 @@ import { contact } from "@/data/contact";
 // The channels are the display type on this surface: they are what the
 // page is for, so they outrank everything except the heading.
 const valueClass = "text-3xl font-medium tracking-tight sm:text-5xl";
+// Display-sized links want a heavier rule than one inside a sentence,
+// over a run three times as long — so the weight, the gap under the text
+// and the duration are all turned up from .link-wipe's defaults. The gap
+// is in em rather than the fixed 6px it replaces, so it holds its
+// proportion when the type steps up at sm.
 const underlineClass =
-  "underline decoration-border decoration-2 underline-offset-[6px] transition-colors group-hover:decoration-foreground sm:decoration-[3px]";
+  "link-wipe [--line-weight:2px] [--line-gap:0.1em] [--line-duration:380ms] sm:[--line-weight:3px]";
 
 function ChannelRow({
   label,
@@ -27,7 +32,7 @@ export default async function ContactChannels() {
 
   // Block-level anchors so the whole row is the hit area, not just the glyphs.
   const actionClass =
-    "group block w-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+    "link-wipe-host block w-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
   return (
     <dl className="mt-12 border-t border-border sm:mt-16">
@@ -57,7 +62,7 @@ export default async function ContactChannels() {
         </span>
         <a
           href={contact.address.href}
-          className="mt-3 inline-block text-sm text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="link-wipe mt-3 inline-block text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {t("mapLink")}
         </a>

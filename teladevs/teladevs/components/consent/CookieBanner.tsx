@@ -88,7 +88,7 @@ export default function CookieBanner() {
             <Link
               href="/cookies"
               transitionTypes={panTypesBetween(pathname, "/cookies")}
-              className="ml-auto rounded-sm text-sm text-muted underline decoration-border underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="link-wipe ml-auto rounded-sm text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {t("more")}
             </Link>

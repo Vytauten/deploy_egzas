@@ -113,6 +113,14 @@ body {
 /* Material                                                               */
 /* ---------------------------------------------------------------------- */
 
+/* One ease for anything that answers the pointer: a quick start that
+   settles, rather than the symmetrical glide the route pans use. Mirrors
+   eases.out in lib/motion.ts, so a hover written in CSS and a gesture
+   written in GSAP or Framer Motion travel on the same curve. */
+:root {
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
 /* A sheet of glass. It frosts whatever light sits behind it, catches a
    highlight along its top edge where the light would actually land, and
    casts two shadows: a near one that seats it and a far one that lifts
@@ -160,8 +168,8 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .raise {
     transition:
-      box-shadow 220ms cubic-bezier(0.215, 0.61, 0.355, 1),
-      transform 220ms cubic-bezier(0.215, 0.61, 0.355, 1);
+      box-shadow 220ms var(--ease-out),
+      transform 220ms var(--ease-out);
   }
 
   .raise:hover {
@@ -175,6 +183,101 @@ body {
     box-shadow:
       0 18px 36px -16px rgb(0 0 0 / 0.85),
       0 3px 8px -4px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Links                                                                  */
+/* ---------------------------------------------------------------------- */
+
+/* A link answers the pointer by drawing its own line. The faint rule
+   stays exactly where it is and a solid one is wiped across it from the
+   left, so a hover reads as the line being inked in rather than as a
+   colour changing underneath the words.
+
+   It is two background gradients rather than text-decoration because
+   text-decoration has no geometry to animate: its colour can transition
+   and nothing else, so a wipe is not expressible with it. The lower
+   layer is the resting rule at full width; the upper is the solid one,
+   grown from zero width with its origin at the left edge. Only
+   background-size changes, which costs no layout.
+
+   Three knobs, all custom properties, so a call site can set the weight,
+   the gap under the text and the duration without earning a second
+   class — the contact page's display-sized links want a heavier rule
+   over a longer run than a link inside a sentence does.
+
+   Written into @layer components, unlike .sheet and .raise above, and
+   that is what makes the knobs work: Tailwind puts its utilities in
+   @layer utilities, and unlayered CSS outranks every layer, so defaults
+   declared outside a layer here would beat the [--line-weight:2px] set
+   at a call site and silently ignore it. */
+@layer components {
+  .link-wipe {
+    --line-weight: 1px;
+    --line-gap: 0.16em;
+    --line-duration: 260ms;
+
+    background-image:
+      linear-gradient(var(--foreground), var(--foreground)),
+      linear-gradient(var(--border), var(--border));
+    background-position: 0 100%, 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 var(--line-weight), 100% var(--line-weight);
+
+    /* The rule sits under the text rather than against it, and padding is
+       what moves it: the background box ends at the padding edge, so
+       growing the padding lowers the line. The matching negative margin
+       takes that space back, which matters only where one of these is
+       inline-block and the padding would otherwise add a couple of pixels
+       of height — on a plain inline box both are ignored vertically. */
+    padding-bottom: var(--line-gap);
+    margin-bottom: calc(var(--line-gap) * -1);
+
+    /* A link inside a sentence can wrap. Left to itself the browser treats
+       the fragments as one box and paints the rule under the last line
+       only; this gives every line its own rule, and its own wipe. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .link-wipe {
+      /* Colour rides along rather than being left to Tailwind. A
+       transition-colors utility at the call site would set
+       transition-property from @layer utilities, which outranks this
+       layer, and the wipe would silently become instant on exactly the
+       links that also change colour. Owning both here removes that trap,
+       and the line and the word now arrive together. */
+    transition:
+      background-size var(--line-duration) var(--ease-out),
+      color var(--line-duration) var(--ease-out);
+    }
+  }
+
+  /* Keyboard focus draws the same line as the pointer: the line is the
+     affordance, and an affordance only a mouse can reach is half of one.
+     Without the transition above — a visitor who asked for no motion —
+     the rule simply arrives whole, so the hover still answers.
+
+     The -host pair is for the rows where the whole block is the anchor
+     and the rule belongs to the words inside it, as on /contact. */
+  .link-wipe:hover,
+  .link-wipe:focus-visible,
+  .link-wipe-host:hover .link-wipe,
+  .link-wipe-host:focus-visible .link-wipe {
+    background-size: 100% var(--line-weight), 100% var(--line-weight);
+  }
+
+  /* Both of these drop background images. A link in legal prose that lost
+     its rule would be marked as a link by colour alone, which WCAG 1.4.1
+     does not accept and a printed policy cannot show at all, so a real
+     underline takes over wherever the painted one cannot survive. */
+  @media (forced-colors: active), print {
+    .link-wipe {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
   }
 }
 

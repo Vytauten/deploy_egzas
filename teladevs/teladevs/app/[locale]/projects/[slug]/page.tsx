@@ -97,7 +97,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 <dd className="mt-1">
                   <a
                     href={project.url}
-                    className="underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="link-wipe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {t("visitSite")}
                   </a>

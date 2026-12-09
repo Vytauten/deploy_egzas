@@ -51,7 +51,7 @@ export default async function AboutPage({ params }: Props) {
           <Link
             href="/contact"
             transitionTypes={[PAN_UP]}
-            className="mt-6 inline-block text-sm underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="link-wipe mt-6 inline-block text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {t("contactLink")}
           </Link>
