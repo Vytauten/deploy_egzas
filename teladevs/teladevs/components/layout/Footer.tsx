@@ -77,13 +77,7 @@ export default async function Footer() {
             navigation, and the two-column block above is about making
             contact. */}
         <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          {/* String, not a number: next-intl would otherwise group it
-              through Intl.NumberFormat and print the year as 2,026. */}
-          <p className="text-sm text-muted">
-            {t("rights", { year: String(new Date().getFullYear()) })}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
             {/* Through FooterNav, so these pan like every other link on
                 the site: the legal pages sit below home on the canvas,
                 so reaching them travels down and leaving them travels
@@ -92,7 +86,11 @@ export default async function Footer() {
               <FooterNav
                 links={legalLinks}
                 linkClassName={quiet}
-                listClassName="flex flex-wrap items-center gap-x-5 gap-y-2"
+                // Stacked on a phone, exactly like the page nav above,
+                // so the footer reads as one column of links rather than
+                // a column and then a stray row. Side by side from sm,
+                // where the bottom bar is a single line.
+                listClassName="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2"
               />
             </nav>
 
@@ -101,6 +99,20 @@ export default async function Footer() {
                 no analytics is configured. */}
             <ConsentSettingsButton className={quiet} />
           </div>
+
+          {/* Last in the DOM because that is where a copyright belongs.
+              Stacked on a phone it then reads after the links it sits
+              under, with no order juggling needed to make the sequence
+              come out right. From sm the bottom bar is a single line
+              that starts with it, and that is the one place order has to
+              be stated.
+
+              The year is a string, not a number: next-intl would
+              otherwise group it through Intl.NumberFormat and print the
+              year as 2,026. */}
+          <p className="text-sm text-muted sm:order-first">
+            {t("rights", { year: String(new Date().getFullYear()) })}
+          </p>
         </div>
       </div>
     </footer>
