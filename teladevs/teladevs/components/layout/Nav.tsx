@@ -73,7 +73,10 @@ export default function Nav() {
                 <Link
                   href={link.href}
                   transitionTypes={panTypesBetween(pathname, link.href)}
-                  className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  // No rule until pointed at: a line standing under
+                  // every item at rest would read as each one claiming
+                  // to be the current page.
+                  className="link-wipe [--line-rest:transparent] rounded-md px-3 py-2 text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {link.label}
                 </Link>

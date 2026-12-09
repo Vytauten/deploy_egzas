@@ -202,10 +202,11 @@ body {
    grown from zero width with its origin at the left edge. Only
    background-size changes, which costs no layout.
 
-   Three knobs, all custom properties, so a call site can set the weight,
-   the gap under the text and the duration without earning a second
-   class — the contact page's display-sized links want a heavier rule
-   over a longer run than a link inside a sentence does.
+   Four knobs, all custom properties, so a call site can set the weight,
+   the gap under the text, the duration and whether there is a rule at
+   rest, without earning a second class — the contact page's display
+   links want a heavier rule over a longer run than a link inside a
+   sentence does, and the header and footer want no rule until hovered.
 
    Written into @layer components, unlike .sheet and .raise above, and
    that is what makes the knobs work: Tailwind puts its utilities in
@@ -217,22 +218,38 @@ body {
     --line-weight: 1px;
     --line-gap: 0.16em;
     --line-duration: 260ms;
+    /* The rule at rest. transparent gives a link that carries no line
+       until it is pointed at, which is what the header and the footer
+       want: a line standing permanently under every nav item would read
+       as a row of links all claiming to be the current page. */
+    --line-rest: var(--border);
 
     background-image:
       linear-gradient(var(--foreground), var(--foreground)),
-      linear-gradient(var(--border), var(--border));
-    background-position: 0 100%, 0 100%;
+      linear-gradient(var(--line-rest), var(--line-rest));
     background-repeat: no-repeat;
     background-size: 0 var(--line-weight), 100% var(--line-weight);
 
-    /* The rule sits under the text rather than against it, and padding is
-       what moves it: the background box ends at the padding edge, so
-       growing the padding lowers the line. The matching negative margin
-       takes that space back, which matters only where one of these is
-       inline-block and the padding would otherwise add a couple of pixels
-       of height — on a plain inline box both are ignored vertically. */
+    /* Two separate jobs, which is why both of these are here.
+
+       The padding makes room: a background is clipped to the border box,
+       so without somewhere to put it a rule sitting below the text would
+       simply not be painted. The negative margin hands that space back,
+       which matters only where one of these is inline-block — on a plain
+       inline box both are ignored vertically.
+
+       The origin decides where it lands, and it is the content box
+       rather than the padding box so that the call site's own padding
+       cannot move it. A nav link carries px-3 py-2 for its hit area, and
+       Tailwind's padding utility outranks this layer; measured from the
+       padding box, its rule would have dropped to the floor of the hit
+       area and stretched the full padded width. Measured from the
+       content box it stays under the words, and the extra room py-2
+       leaves is simply room to spare. */
     padding-bottom: var(--line-gap);
     margin-bottom: calc(var(--line-gap) * -1);
+    background-origin: content-box;
+    background-position: 0 calc(100% + var(--line-gap));
 
     /* A link inside a sentence can wrap. Left to itself the browser treats
        the fragments as one box and paints the rule under the last line
@@ -244,14 +261,14 @@ body {
   @media (prefers-reduced-motion: no-preference) {
     .link-wipe {
       /* Colour rides along rather than being left to Tailwind. A
-       transition-colors utility at the call site would set
-       transition-property from @layer utilities, which outranks this
-       layer, and the wipe would silently become instant on exactly the
-       links that also change colour. Owning both here removes that trap,
-       and the line and the word now arrive together. */
-    transition:
-      background-size var(--line-duration) var(--ease-out),
-      color var(--line-duration) var(--ease-out);
+         transition-colors utility at the call site would set
+         transition-property from @layer utilities, which outranks this
+         layer, and the wipe would silently become instant on exactly the
+         links that also change colour. Owning both here removes that
+         trap, and the line and the word now arrive together. */
+      transition:
+        background-size var(--line-duration) var(--ease-out),
+        color var(--line-duration) var(--ease-out);
     }
   }
 

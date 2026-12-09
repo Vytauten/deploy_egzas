@@ -30,10 +30,14 @@ export default async function Footer() {
     { href: "/cookies", label: t("cookies") },
   ] as const;
 
-  // Muted until touched, like the header's links. The focus ring is the
-  // accent at a 2px offset, matching every other control on the site.
+  // Muted until touched, like the header's links — and now underlined
+  // like them too: a line wiped in from the left, and nothing at rest.
+  // Shared by the contact details, both link rows and the consent
+  // button, so the whole footer answers the pointer the same way. The
+  // focus ring is the accent at a 2px offset, matching every other
+  // control on the site.
   const quiet =
-    "text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm";
+    "link-wipe [--line-rest:transparent] text-sm text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm";
 
   return (
     <footer className="border-t border-border bg-band">
