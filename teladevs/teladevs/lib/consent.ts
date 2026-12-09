@@ -124,7 +124,7 @@ export function writeConsent(value: ConsentValue) {
 //
 // Deleting a cookie only works when the domain and path of the deletion
 // match the ones it was created with. gtag.js writes `_ga` against the
-// registrable domain with a leading dot (".teladevs.lt") so it is shared
+// registrable domain with a leading dot (".teladev.lt") so it is shared
 // across subdomains, but that is a behaviour, not a contract — so every
 // plausible variant is expired rather than betting on one. Overshooting
 // is harmless: expiring a cookie that does not exist does nothing.
@@ -141,7 +141,7 @@ function cookieDomainCandidates(): Array<string | null> {
 
   const labels = hostname.split(".");
   if (labels.length > 2) {
-    // www.teladevs.lt -> .teladevs.lt
+    // www.teladev.lt -> .teladev.lt
     candidates.push(`.${labels.slice(-2).join(".")}`);
   }
 

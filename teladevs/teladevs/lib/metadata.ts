@@ -3,10 +3,18 @@ import { getTranslations } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
 import { type Locale } from "@/i18n/routing";
 
-// Production origin. teladevs.lt is canonical (confirmed 2026-11-19): the
-// audience is Lithuanian local businesses, where the .lt ccTLD is the stronger
-// local signal. teladevs.com is also owned and should 301 here at the server.
-export const SITE_URL = "https://teladevs.lt";
+// Production origin, and the only place it is written down: robots.ts and
+// sitemap.ts both build their absolute URLs from this, and the layout sets
+// metadataBase from it, so every canonical, hreflang alternate and Open Graph
+// URL on the site follows this one constant.
+//
+// teladev.lt is canonical (owner, 2026-12-09). It replaced teladevs.lt, which
+// held the role from 2026-11-19 until the shorter domain was bought; the
+// reason for a .lt is unchanged — the audience is Lithuanian local businesses,
+// where the ccTLD is the stronger local signal — and the origin now matches
+// the wordmark and the mailbox too. teladevs.lt and teladevs.com are both
+// still owned and must 301 here at the server.
+export const SITE_URL = "https://teladev.lt";
 
 // Open Graph wants a language_TERRITORY pair, not the bare language tag
 // the routing uses. lt_LT is the market; the English version is tagged
@@ -60,8 +68,9 @@ export async function localeAlternates(
     },
     openGraph: {
       type: "website",
-      // The wordmark, not the domain: the domains keep the older
-      // "teladevs" spelling and this is the name a reader should see.
+      // The wordmark. It now happens to match the domain as well, but
+      // it is stated here because it is the name a reader should see —
+      // not derived from SITE_URL, which is an address.
       siteName: "teladev",
       locale: OG_LOCALE[locale],
       alternateLocale: OG_LOCALE[otherLocale],

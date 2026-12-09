@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# teladevs.com — Web Developer Portfolio
+# teladev.lt — Web Developer Portfolio
 
 Project context for Claude Code. Read this at the start of every session before making changes.
 
@@ -19,7 +19,7 @@ There is a companion photography portfolio at `vlphotography.lt` (separate proje
 
 > Fill in before launch: your display name, tagline, contact email/links, and the final list of projects to feature.
 
-- Display name: teladev (lowercase wordmark; the mailbox is info@teladev.lt since 2026-12-09, the domains still serve from `teladevs.lt`)
+- Display name: teladev (lowercase wordmark; the site and the mailbox both moved to `teladev.lt` on 2026-12-09, and `teladevs.lt` and `teladevs.com` stay registered and redirect there)
 - Tagline: padėsime Jūsų verslui vystytis skaitmeninėje erdveje
 - contact email/links: phone - +370 620 31 139, email: info@teladev.lt, adress: Karmelitų g. 3, LT-01306 Vilnius.
 - List of projects to be featured: 1: https://kristupofestivalis.lt 2: https://www.pokeliones.lt 3: https://vlphotography.lt 4: https://naudotikonteineriai.lt 5: https://monnaleona.lt 6: https://www.ntsvara.lt
@@ -33,7 +33,7 @@ There is a companion photography portfolio at `vlphotography.lt` (separate proje
   - **Framer Motion** for component-level motion: enter/exit transitions, hover/gesture states, layout shifts, the theme toggle.
 - **next-themes** for light/dark mode (toggle + system preference)
 - **next-intl** for i18n — bilingual site, **Lithuanian (`lt`) is the default**, English (`en`) is secondary. `[locale]` App Router routing, JSON message files, LT/EN toggle in the nav.
-- Deployment target: **Hostinger VPS** (self-hosted Node — not Vercel). `teladevs.com` and `teladevs.lt` are both owned and parked at Hostinger. Self-hosting means `next/image` optimisation needs `sharp` installed and a `standalone` build output is likely wanted.
+- Deployment target: **Hostinger VPS** (self-hosted Node — not Vercel). `teladev.lt` is canonical; `teladevs.lt` and `teladevs.com` are also owned at Hostinger and must 301 to it. Self-hosting means `next/image` optimisation needs `sharp` installed and a `standalone` build output is likely wanted.
 
 Keep dependencies lean. Don't add a library where a small amount of custom code does the job.
 

@@ -44,7 +44,7 @@ export function generateStaticParams() {
 
 // The one place the production origin is declared, so every descendant
 // resolves its canonical URL, its hreflang alternates and its Open Graph
-// image against teladevs.lt. Pages set only their own relative paths via
+// image against teladev.lt. Pages set only their own relative paths via
 // localeAlternates() and inherit this.
 //
 // It has to live on the layout rather than on each page: the 404 at
