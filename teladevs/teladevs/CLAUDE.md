@@ -19,9 +19,9 @@ There is a companion photography portfolio at `vlphotography.lt` (separate proje
 
 > Fill in before launch: your display name, tagline, contact email/links, and the final list of projects to feature.
 
-- Display name: teladev (lowercase wordmark; the domains and mailbox keep the older `teladevs` spelling)
+- Display name: teladev (lowercase wordmark; the mailbox is info@teladev.lt since 2026-12-09, the domains still serve from `teladevs.lt`)
 - Tagline: padėsime Jūsų verslui vystytis skaitmeninėje erdveje
-- contact email/links: phone - +370 620 31 139, email: info@teladevs.com, adress: Karmelitų g. 3, LT-01306 Vilnius.
+- contact email/links: phone - +370 620 31 139, email: info@teladev.lt, adress: Karmelitų g. 3, LT-01306 Vilnius.
 - List of projects to be featured: 1: https://kristupofestivalis.lt 2: https://www.pokeliones.lt 3: https://vlphotography.lt 4: https://naudotikonteineriai.lt 5: https://monnaleona.lt 6: https://www.ntsvara.lt
 
 ## Tech stack

@@ -7,7 +7,7 @@ related_targets: []
 
 Scope: `/contact` under the `[locale]` segment, both LT and EN. Visitor mode: Operate.
 
-Audience and task: the same Lithuanian business owner, now ready to make contact, choosing a channel and using it. Confirmed facts, the only content on this page: +370 620 31 139, info@teladevs.com, Karmelitų g. 3, LT-01306 Vilnius. Constraint: no form and no backend — confirmed 2026-11-19; every string through next-intl.
+Audience and task: the same Lithuanian business owner, now ready to make contact, choosing a channel and using it. Confirmed facts, the only content on this page: +370 620 31 139, info@teladev.lt, Karmelitų g. 3, LT-01306 Vilnius. Constraint: no form and no backend — confirmed 2026-11-19; every string through next-intl.
 
 Memorable moment: the phone number and email set as the page's largest type, because they are the product's promise rather than its footnote.
 

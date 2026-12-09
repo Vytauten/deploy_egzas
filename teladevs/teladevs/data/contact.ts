@@ -9,8 +9,8 @@ export const contact = {
     href: "tel:+37062031139",
   },
   email: {
-    display: "info@teladevs.com",
-    href: "mailto:info@teladevs.com",
+    display: "info@teladev.lt",
+    href: "mailto:info@teladev.lt",
   },
   address: {
     display: addressText,
