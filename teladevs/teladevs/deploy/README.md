@@ -54,11 +54,28 @@ curl -s https://teladevs.lt/sitemap.xml  > old-urls-lt.xml
 curl -s https://teladevs.com/sitemap.xml > old-urls-com.xml
 ```
 
-Also export Search Console → Pages for both properties. If any old path is
-worth keeping alive, it becomes a `map` in `old-domains.conf`; if none is,
-the plain domain-level 301 already in there is the whole job.
+The old site has never been in Search Console (owner, 2026-12-15), so as
+things stand these two files are the only surviving record of what URLs
+existed -- no Pages report to check them against, and no traffic history
+to say which of them anyone actually reached. Step 2 fixes that going
+forward, but not retroactively. If any old path is worth keeping alive it
+becomes a `map` in `old-domains.conf`; if none is, the plain
+domain-level 301 already in there is the whole job.
 
-**2. Pre-issue the certificates for the old domains, by DNS.** This is the
+**2. Verify `teladevs.lt` in Search Console now, while WordPress still
+answers there.** This is the step that turns the slow handover into the
+fast one. Change of Address needs the *old* property verified, which is
+the only reason it is unavailable -- verify it before the cutover and the
+tool is there when you need it, with the migration visible in the console
+instead of guessed at. Verification while the old site is live can be an
+HTML file or a meta tag; a DNS TXT record also works and is the one that
+keeps working after WordPress is gone.
+
+> Add the record in Hostinger's DNS editor by hand. Do not let the
+> "connect a domain" wizard do it: it rewrites the whole zone, and
+> `teladevs.com`'s MX records have to survive untouched.
+
+**3. Pre-issue the certificates for the old domains, by DNS.** This is the
 step that makes the cutover instant instead of a visible outage. HTTP-01
 cannot work for `teladevs.lt` while WordPress still answers there, but
 DNS-01 does not care where the domain points:
@@ -79,7 +96,7 @@ certbot certonly --webroot -w /var/www/certbot \
   -d teladevs.lt -d www.teladevs.lt --force-renewal
 ```
 
-**3. Deploy the site and point `teladev.lt` at it.**
+**4. Deploy the site and point `teladev.lt` at it.**
 
 ```bash
 mkdir -p /var/www/certbot
@@ -96,7 +113,7 @@ into the client bundle at build time.
 
 Verify the new origin fully before touching the old domains.
 
-**4. Cut the old domains over.** Change only the A and AAAA records for
+**5. Cut the old domains over.** Change only the A and AAAA records for
 `teladevs.lt` and `teladevs.com` to the VPS IP.
 
 > **Leave the MX records alone.** `info@teladevs.com` has to keep receiving —
@@ -143,8 +160,13 @@ itself, `HOSTNAME` does not match and nothing else is worth checking yet.
 
 ## After the cutover
 
-- **Search Console** — add `teladev.lt`, submit `https://teladev.lt/sitemap.xml`,
-  and run Change of Address from `teladevs.lt` if that property is verified.
+- **Search Console** — add `teladev.lt` and submit
+  `https://teladev.lt/sitemap.xml`. Then run **Change of Address** from
+  `teladevs.lt`, which is available only if step 2 was done; skipped, the
+  301s still carry the whole signal, just slowly, and the old names
+  linger in results rather than handing over cleanly. `teladevs.com` has
+  no equivalent step unless it is verified too — one old domain is
+  usually enough, since both point at the same place.
 - **Keep the redirects up for as long as the domains are held.** They are the
   only thing connecting anything that still links to the old names.
 - **GA4 data retention → 14 months.** Both policies already state 14; the
